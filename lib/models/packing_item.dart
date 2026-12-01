@@ -1,0 +1,3 @@
+class PackingItem {
+  const PackingItem();
+}

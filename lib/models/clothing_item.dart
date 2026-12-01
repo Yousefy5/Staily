@@ -1,0 +1,3 @@
+class ClothingItem {
+  const ClothingItem();
+}

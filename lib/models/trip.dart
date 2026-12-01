@@ -1,0 +1,3 @@
+class Trip {
+  const Trip();
+}
