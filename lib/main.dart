@@ -1,15 +1,56 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'data/app_repository.dart';
+import 'providers/closet_provider.dart';
+import 'providers/outfit_provider.dart';
+import 'providers/packing_provider.dart';
+import 'providers/profile_provider.dart';
+import 'providers/theme_provider.dart';
 import 'routes/app_routes.dart';
 import 'theme/app_theme.dart';
-class StailyRoot extends StatelessWidget {
-  const StailyRoot({super.key});
+
+class StailyRoot extends StatefulWidget {
+  final AppRepository? repository;
+
+  const StailyRoot({
+    super.key,
+    this.repository,
+  });
+
+  @override
+  State<StailyRoot> createState() => _StailyRootState();
+}
+
+class _StailyRootState extends State<StailyRoot> {
+  late final AppRepository _repository;
+
+  @override
+  void initState() {
+    super.initState();
+    _repository = widget.repository ?? const EmptyAppRepository();
+  }
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: const <Provider<dynamic>>[
+      providers: [
+        Provider<AppRepository>.value(value: _repository),
+        ChangeNotifierProvider<ThemeProvider>(
+          create: (_) => ThemeProvider(),
+        ),
+        ChangeNotifierProvider<ClosetProvider>(
+          create: (_) => ClosetProvider(repository: _repository),
+        ),
+        ChangeNotifierProvider<OutfitProvider>(
+          create: (_) => OutfitProvider(repository: _repository),
+        ),
+        ChangeNotifierProvider<PackingProvider>(
+          create: (_) => PackingProvider(repository: _repository),
+        ),
+        ChangeNotifierProvider<ProfileProvider>(
+          create: (_) => ProfileProvider(repository: _repository),
+        ),
       ],
       child: const StailyAppWrapper(),
     );
@@ -24,7 +65,7 @@ class StailyAppWrapper extends StatelessWidget {
     return MaterialApp(
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: context.watch<ThemeProvider>().themeMode,
       initialRoute: AppRoutes.splash,
       onGenerateRoute: AppRoutes.onGenerateRoute,
       debugShowCheckedModeBanner: false,
