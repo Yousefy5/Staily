@@ -54,7 +54,7 @@ abstract class AppTheme {
 
   static ThemeData get dark => ThemeData(
         useMaterial3: true,
-        fontFamily: 'Poppins',
+        fontFamily: 'Poppins ',
         brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.bgDark,
         colorScheme: const ColorScheme.dark(
