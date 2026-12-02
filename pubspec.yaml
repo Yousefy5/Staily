@@ -1,6 +1,6 @@
 name: staily_app
 description: A new Flutter project.
-publish_to: 'none' # This is a private package.
+publish_to: 'none' 
 version: 1.0.0+1
 
 environment:
@@ -19,20 +19,18 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Asset directories
   assets:
     - assets/images/
     - assets/images/placeholders/
     - assets/icons/
-  # Font family Inter with required weights
   fonts:
-    - family: Inter
+    - family: Poppins
       fonts:
-        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/poppins/Poppins-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Inter-Medium.ttf
+        - asset: assets/fonts/poppins/Poppins-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Inter-SemiBold.ttf
+        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter-Bold.ttf
+        - asset: assets/fonts/poppins/Poppins-Bold.ttf
           weight: 700
