@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'data/mock_app_repository.dart';
 import 'data/app_repository.dart';
 import 'providers/closet_provider.dart';
 import 'providers/outfit_provider.dart';
@@ -75,5 +75,5 @@ class StailyAppWrapper extends StatelessWidget {
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const StailyRoot());
+  runApp(StailyRoot(repository: MockAppRepository()));
 }

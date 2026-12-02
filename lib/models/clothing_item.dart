@@ -1,4 +1,4 @@
-// Will be replaced by Yassa's models
+//Yassa
 class ClothingItem {
   final String id;
   final String name;
@@ -6,6 +6,9 @@ class ClothingItem {
   final String color;
   final String season;
   final String imagePath;
+  final String brand;
+  final String material;
+  final List<String> fitsWith;
   bool isFavorite;
   int wearCount;
 
@@ -16,6 +19,9 @@ class ClothingItem {
     required this.color,
     required this.season,
     required this.imagePath,
+    this.brand = '',
+    this.material = '',
+    this.fitsWith = const [],
     this.isFavorite = false,
     this.wearCount = 0,
   });

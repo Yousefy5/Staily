@@ -1,4 +1,4 @@
-// Will be replaced by Yassa's models
+//Yassa
 class Profile {
   final String id;
   final String name;
