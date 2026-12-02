@@ -1,6 +1,6 @@
 name: staily_app
 description: A new Flutter project.
-publish_to: 'none' # This is a private package.
+publish_to: 'none' 
 version: 1.0.0+1
 
 environment:
@@ -19,12 +19,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # Asset directories
   assets:
     - assets/images/
     - assets/images/placeholders/
     - assets/icons/
-  # Font family Poppins with required weights
   fonts:
     - family: Poppins
       fonts:
