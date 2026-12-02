@@ -9,22 +9,18 @@ import '../screens/accessories/accessories_screen.dart';
 import '../screens/add_item/add_item_screen.dart';
 import '../screens/analytics/analytics_screen.dart';
 import '../screens/can_i_wear_it/can_i_wear_it_screen.dart';
-import '../screens/closet/closet_screen.dart';
 import '../screens/forgot_password/forgot_password_screen.dart';
-import '../screens/generator/generator_screen.dart';
-import '../screens/home/home_screen.dart';
 import '../screens/item_details/item_details_screen.dart';
 import '../screens/landing/landing_screen.dart';
 import '../screens/login/login_screen.dart';
 import '../screens/outfit_result/outfit_result_screen.dart';
 import '../screens/packing_list/packing_list_screen.dart';
-import '../screens/profile/profile_screen.dart';
-import '../screens/saved/saved_screen.dart';
 import '../screens/settings/settings_screen.dart';
 import '../screens/signup/signup_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/style_item/style_item_screen.dart';
 import '../screens/travel_packing/travel_packing_screen.dart';
+import '../widgets/bottom_nav.dart';
 
 abstract class AppRoutes {
   static const String splash = '/splash';
@@ -62,9 +58,15 @@ abstract class AppRoutes {
       case AppRoutes.forgotPassword:
         return _build(const ForgotPasswordScreen(), settings);
       case AppRoutes.home:
-        return _build(const HomeScreen(), settings);
+        return _build(
+          const MainScaffold(initialIndex: MainScaffold.homeTab),
+          settings,
+        );
       case AppRoutes.closet:
-        return _build(const ClosetScreen(), settings);
+        return _build(
+          const MainScaffold(initialIndex: MainScaffold.closetTab),
+          settings,
+        );
       case AppRoutes.addItem:
         return _build(const AddItemScreen(), settings);
       case AppRoutes.itemDetails:
@@ -84,7 +86,10 @@ abstract class AppRoutes {
           settings,
         );
       case AppRoutes.generator:
-        return _build(const GeneratorScreen(), settings);
+        return _build(
+          const MainScaffold(initialIndex: MainScaffold.generateTab),
+          settings,
+        );
       case AppRoutes.outfitResult:
         if (settings.arguments is! Outfit) {
           return _fallback(settings);
@@ -115,7 +120,10 @@ abstract class AppRoutes {
       case AppRoutes.analytics:
         return _build(const AnalyticsScreen(), settings);
       case AppRoutes.saved:
-        return _build(const SavedScreen(), settings);
+        return _build(
+          const MainScaffold(initialIndex: MainScaffold.savedTab),
+          settings,
+        );
       case AppRoutes.accessories:
         if (settings.arguments is! Outfit) {
           return _fallback(settings);
@@ -129,7 +137,10 @@ abstract class AppRoutes {
       case AppRoutes.about:
         return _build(const AboutScreen(), settings);
       case AppRoutes.profile:
-        return _build(const ProfileScreen(), settings);
+        return _build(
+          const MainScaffold(initialIndex: MainScaffold.meTab),
+          settings,
+        );
       default:
         return _fallback(settings);
     }
