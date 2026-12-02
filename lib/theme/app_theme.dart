@@ -19,7 +19,7 @@ class StailyColors extends ThemeExtension<StailyColors> {
 abstract class AppTheme {
   static ThemeData get light => ThemeData(
         useMaterial3: true,
-        fontFamily: 'Inter',
+        fontFamily: 'Poppins',
         scaffoldBackgroundColor: AppColors.bgLight,
         colorScheme: const ColorScheme.light(
           primary: AppColors.accentLight,
@@ -54,7 +54,7 @@ abstract class AppTheme {
 
   static ThemeData get dark => ThemeData(
         useMaterial3: true,
-        fontFamily: 'Inter',
+        fontFamily: 'Poppins ',
         brightness: Brightness.dark,
         scaffoldBackgroundColor: AppColors.bgDark,
         colorScheme: const ColorScheme.dark(
