@@ -1,23 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../models/clothing_item.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 
 class ItemCard extends StatelessWidget {
-  final String name;
-  final String type;
-  final Widget? image;
-  final bool isFavorite;
+  final ClothingItem item;
   final VoidCallback onTap;
   final VoidCallback? onHeartTap;
 
   const ItemCard({
     super.key,
-    required this.name,
-    required this.type,
+    required this.item,
     required this.onTap,
-    this.image,
-    this.isFavorite = false,
     this.onHeartTap,
   });
 
@@ -37,16 +32,19 @@ class ItemCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 1,
-              child: image ??
-                  ColoredBox(
-                    color: colors.surfaceContainerHighest,
-                    child: Center(
-                      child: Icon(
-                        Icons.checkroom,
-                        color: colors.onSurfaceVariant,
-                      ),
+              child: Image.asset(
+                item.imagePath,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => ColoredBox(
+                  color: colors.surfaceContainerHighest,
+                  child: Center(
+                    child: Icon(
+                      Icons.checkroom,
+                      color: colors.onSurfaceVariant,
                     ),
                   ),
+                ),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(AppSpacing.s12),
@@ -56,8 +54,8 @@ class ItemCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(name, style: theme.textTheme.titleMedium),
-                        Text(type, style: theme.textTheme.bodySmall),
+                        Text(item.name, style: theme.textTheme.titleMedium),
+                        Text(item.type, style: theme.textTheme.bodySmall),
                       ],
                     ),
                   ),
@@ -65,8 +63,10 @@ class ItemCard extends StatelessWidget {
                     IconButton(
                       onPressed: onHeartTap,
                       icon: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite
+                        item.isFavorite
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color: item.isFavorite
                             ? colors.primary
                             : colors.onSurfaceVariant,
                       ),
