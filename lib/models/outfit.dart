@@ -1,6 +1,5 @@
+//Yassa
 import 'outfit_piece.dart';
-
-// Will be replaced by Yassa's models
 class Outfit {
   final String id;
   final String name;

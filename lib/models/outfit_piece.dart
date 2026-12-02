@@ -1,4 +1,4 @@
-// Will be replaced by Yassa's models
+//Yassa
 class OutfitPiece {
   final String clothingItemId;
   final String role;

@@ -1,4 +1,4 @@
-// Will be replaced by Yassa's models
+//Yassa
 
 class PackingItem {
   final String id;

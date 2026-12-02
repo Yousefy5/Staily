@@ -13,7 +13,7 @@ import '../screens/forgot_password/forgot_password_screen.dart';
 import '../screens/item_details/item_details_screen.dart';
 import '../screens/landing/landing_screen.dart';
 import '../screens/login/login_screen.dart';
-import '../screens/outfit_result/outfit_result_screen.dart';
+import '../screens/generator/outfit_result_screen.dart';
 import '../screens/packing_list/packing_list_screen.dart';
 import '../screens/settings/settings_screen.dart';
 import '../screens/signup/signup_screen.dart';
