@@ -34,6 +34,7 @@ class MyApp extends StatelessWidget {
           // tested with just a hot reload.
           colorScheme: .fromSeed(seedColor: Colors.deepPurple),
         ),
+        darkTheme: ThemeData(brightness: Brightness.dark),
         themeMode: themeMode,
         home: const ProfileScreen(),
         routes: {
