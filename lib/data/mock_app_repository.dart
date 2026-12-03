@@ -35,9 +35,9 @@ class MockAppRepository implements AppRepository {
   ];
 
   final List<Trip> trips = [
-    Trip(id: 't1', destination: 'Alexandria', days: 3, activities: ['beach', 'walk'], weather: '26°C Sunny'),
-    Trip(id: 't2', destination: 'Cairo', days: 2, activities: ['cafe', 'shopping'], weather: '22°C Clear'),
-    Trip(id: 't3', destination: 'Istanbul', days: 5, activities: ['sightseeing', 'dinner'], weather: '12°C Rainy'),
+    const Trip(id: 't1', destination: 'Alexandria', days: 3, activities: ['beach', 'walk'], weather: '26°C Sunny'),
+    const Trip(id: 't2', destination: 'Cairo', days: 2, activities: ['cafe', 'shopping'], weather: '22°C Clear'),
+    const Trip(id: 't3', destination: 'Istanbul', days: 5, activities: ['sightseeing', 'dinner'], weather: '12°C Rainy'),
   ];
 
   final Profile _profile = const Profile(id: 'p1', name: 'Yassa', email: 'yassa@example.com', avatarPath: 'assets/images/avatar.png', preferredStyle: 'streetwear', location: 'Aswan');
