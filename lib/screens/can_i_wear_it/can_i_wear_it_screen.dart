@@ -42,7 +42,7 @@ class _CanIWearItScreenState extends State<CanIWearItScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             DropdownButtonFormField<ClothingItem>(
-              value: _item,
+              initialValue: _item,
               isExpanded: true,
               decoration: const InputDecoration(
                 labelText: 'Item',
@@ -58,7 +58,7 @@ class _CanIWearItScreenState extends State<CanIWearItScreen> {
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
-              value: _season,
+              initialValue: _season,
               decoration: const InputDecoration(
                 labelText: 'Season',
                 border: OutlineInputBorder(),

@@ -86,7 +86,7 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _weather,
+                initialValue: _weather,
                 decoration: const InputDecoration(
                   labelText: 'Weather (optional)',
                   border: OutlineInputBorder(),
