@@ -23,7 +23,7 @@ class AboutScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: bg,
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
             children: [
@@ -120,7 +120,7 @@ class AboutScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-              const Spacer(),
+              const SizedBox(height: 24),
               Material(
                 color: card,
                 borderRadius: BorderRadius.circular(18),
