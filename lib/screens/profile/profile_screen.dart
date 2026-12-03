@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../about/about_screen.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/theme_provider.dart';
+import '../../routes/app_routes.dart';
 
 const Color _brown = Color(0xFFB5643C);
 
@@ -77,10 +78,16 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 10),
               const _ThemeSwitch(),
               const SizedBox(height: 16),
-              _Tile(title: 'Language', trailingText: 'English', onTap: () {}),
-              _Tile(title: 'Edit profile', onTap: () {}),
-              _Tile(title: 'Wardrobe analytics', onTap: () {}),
-              _Tile(title: 'Travel packing', onTap: () {}),
+              _Tile(
+                title: 'Wardrobe analytics',
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRoutes.analytics),
+              ),
+              _Tile(
+                title: 'Travel packing',
+                onTap: () =>
+                    Navigator.pushNamed(context, AppRoutes.travelPacking),
+              ),
               _Tile(
                 title: 'About',
                 onTap: () => Navigator.push(
