@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../about/about_screen.dart';
+import '../../providers/profile_provider.dart';
 import '../../providers/theme_provider.dart';
 
 const Color _brown = Color(0xFFB5643C);
@@ -25,6 +26,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = _Pal.of(context);
+    final profile = context.watch<ProfileProvider>().profile;
 
     return Scaffold(
       backgroundColor: c.bg,
@@ -43,16 +45,27 @@ class ProfileScreen extends StatelessWidget {
                       height: 108,
                       decoration:
                           BoxDecoration(color: c.track, shape: BoxShape.circle),
-                      child: Icon(Icons.person_outline, size: 48, color: c.text),
+                      child: ClipOval(
+                        child: profile.avatarPath.isNotEmpty
+                            ? Image.asset(
+                                profile.avatarPath,
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Icon(Icons.person_outline,
+                                        size: 48, color: c.text),
+                              )
+                            : Icon(Icons.person_outline,
+                                size: 48, color: c.text),
+                      ),
                     ),
                     const SizedBox(height: 16),
-                    Text('Your name',
+                    Text(profile.name,
                         style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
                             color: c.text)),
                     const SizedBox(height: 4),
-                    Text('you@email.com',
+                    Text(profile.email,
                         style: TextStyle(fontSize: 14, color: c.subText)),
                   ],
                 ),
