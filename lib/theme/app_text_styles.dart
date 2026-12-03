@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract class AppTextStyles {
-  static const String _font = 'Inter';
+  static const String _font = 'Poppins';
 
   static const TextStyle displaySmall = TextStyle(
     fontFamily: _font,
