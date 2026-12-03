@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../../routes/app_routes.dart';
 import '../../models/clothing_item.dart';
 
 class ItemDetailsScreen extends StatelessWidget {
@@ -71,11 +71,11 @@ class ItemDetailsScreen extends StatelessWidget {
             child: ElevatedButton.icon(
               icon: const Icon(Icons.auto_awesome),
               label: const Text('Style this item'),
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Coming soon')),
-                );
-              },
+              onPressed: () => Navigator.pushNamed(
+                context,
+                AppRoutes.styleItem,
+                arguments: item,
+              ),
             ),
           ),
         ],
