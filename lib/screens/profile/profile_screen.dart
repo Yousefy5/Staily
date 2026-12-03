@@ -225,27 +225,30 @@ class _BottomNav extends StatelessWidget {
           final bool selected = i == currentIndex;
           final Color color = selected ? _brown : c.text;
           return Expanded(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  height: 3,
-                  width: 24,
-                  margin: const EdgeInsets.only(bottom: 6),
-                  decoration: BoxDecoration(
-                    color: selected ? _brown : Colors.transparent,
-                    borderRadius: BorderRadius.circular(2),
+            child: InkWell(
+              onTap: () {},
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    height: 3,
+                    width: 24,
+                    margin: const EdgeInsets.only(bottom: 6),
+                    decoration: BoxDecoration(
+                      color: selected ? _brown : Colors.transparent,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
-                ),
-                Icon(icons[i], color: color, size: 26),
-                const SizedBox(height: 4),
-                Text(labels[i],
-                    style: TextStyle(
-                        fontSize: 11,
-                        color: color,
-                        fontWeight:
-                            selected ? FontWeight.w600 : FontWeight.w400)),
-              ],
+                  Icon(icons[i], color: color, size: 26),
+                  const SizedBox(height: 4),
+                  Text(labels[i],
+                      style: TextStyle(
+                          fontSize: 11,
+                          color: color,
+                          fontWeight:
+                              selected ? FontWeight.w600 : FontWeight.w400)),
+                ],
+              ),
             ),
           );
         }),
