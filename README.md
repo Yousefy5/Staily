@@ -1,18 +1,20 @@
 Staily
 Staily is a Flutter mobile app that organizes your wardrobe. Add your clothesonce, and the app builds outfits for you, even from a single piece, based onthe weather, the occasion and your style.
 Features
-Digital closet: add, browse, filter and search your clothing items
-Outfit generator: pick an occasion, style and weather, then generate,regenerate, save and favorite outfits
-Style this item: three looks built around one piece
-Can I wear it?: upload a photo and get a buy-or-skip answer
-Travel packing: a packing list built from the trip length and activities
-Wardrobe analytics: most worn and forgotten items
-Accessories that match an outfit
-Light and dark mode
+Digital closet: browse your clothes in a grid, filter them by type(all, top, bottom, shoes, accessories) and mark favorites with the heart
+Item details: photo, type, color, season, brand, material and how manytimes you wore it, with a Style this item button
+Outfit generator: choose the occasion, the style and the weather, thengenerate an outfit, regenerate it and save it
+Today's outfit: the home screen shows an outfit for the weather, withquick actions: Add item, Pack a trip, Can I wear it? and Analytics
+Travel packing: a packing list for your trip, grouped by category, withcheck boxes and a progress bar
+Wardrobe analytics: how many items and favorites you have, and a count bytype, season and color, plus the most worn items
+Reusable loading, empty and error states shared by all screens
+Bottom navigation with five tabs: Home, Closet, Generate, Saved and Me
 Screenshots
-> To be added after the final test on the emulator (same size for every screen).
-Home	Closet	Generator
-		
+Landing	Home	Closet
+<img src="docs/screenshots/landing.jpg" width="200" alt="Landing screen">	<img src="docs/screenshots/home.jpg" width="200" alt="Home screen">	<img src="docs/screenshots/closet.jpg" width="200" alt="Closet screen">
+
+Item details	Generator	Analytics
+<img src="docs/screenshots/item\_details.jpg" width="200" alt="Item details screen">	<img src="docs/screenshots/generator.jpg" width="200" alt="Generator screen">	<img src="docs/screenshots/analytics.jpg" width="200" alt="Analytics screen">
 Tech
 Flutter and Dart (Material 3)
 State management: Provider
@@ -26,7 +28,7 @@ Get the packages:
 ```bash   flutter pub get   ```
 Run the app:
 ```bash   flutter run   ```
-The app needs the `assets/` folder (fonts, logo and placeholder images)declared in `pubspec.yaml`. If a build fails on a missing asset, pull thelatest `dev` branch.
+The app uses the Inter font, declared in `pubspec.yaml`. The font files mustbe in `assets/fonts/` (`Inter-Regular.ttf`, `Inter-Medium.ttf`,`Inter-SemiBold.ttf` and `Inter-Bold.ttf`). If a build fails on a missingasset, pull the latest branch.
 Project structure
 See `docs/section\_1\_2.md` for the `lib/` folder tree and what each folder does.
 Team
