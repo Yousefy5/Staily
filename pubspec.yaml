@@ -1,0 +1,57 @@
+name: staily_app
+description: A new Flutter project.
+publish_to: 'none' 
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+  flutter: '>=3.13.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/images/
+    - assets/images/placeholders/
+    - assets/images/clothes/boys/accessories/
+    - assets/images/clothes/boys/jalabiya/
+    - assets/images/clothes/boys/outfits/
+    - assets/images/clothes/boys/pants/
+    - assets/images/clothes/boys/shirts/
+    - assets/images/clothes/boys/shoes/
+    - assets/images/clothes/boys/winter tops/
+    - assets/images/clothes/girls/accessories/
+    - assets/images/clothes/girls/bottoms/
+    - assets/images/clothes/girls/dresses/
+    - assets/images/clothes/girls/hijab/
+    - assets/images/clothes/girls/outfits/
+    - assets/images/clothes/girls/shoes/
+    - assets/images/clothes/girls/summer tops/
+    - assets/images/clothes/girls/winter/
+    - assets/logo/
+    - assets/icons/
+    - assets/icons/ItemCard/
+    - assets/icons/Tile/
+    - assets/icons/TabBar/
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/poppins/Poppins-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/poppins/Poppins-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/poppins/Poppins-Bold.ttf
+          weight: 700

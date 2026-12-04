@@ -1,0 +1,2108 @@
+[
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378644_x.jpg",
+    "name": "Black Leather Belt",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i12"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378645_x.jpg",
+    "name": "Silver Chain Bracelet",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "boys",
+    "id": "i13"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378646_y.jpg",
+    "name": "Black Smartwatch",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i14"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378647_x.jpg",
+    "name": "Silver Analog Watch",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "boys",
+    "id": "i17"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378648_y.jpg",
+    "name": "White Smartwatch",
+    "type": "accessory",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i18"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378649_x.jpg",
+    "name": "Black Beaded Bracelet",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i19"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378650_y.jpg",
+    "name": "Blue-Dial Silver Watch",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "boys",
+    "id": "i20"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378651_y.jpg",
+    "name": "Black-Dial Silver Watch",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "boys",
+    "id": "i21"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378652_y.jpg",
+    "name": "Black Leather-Strap Watch",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i22"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378653_x.jpg",
+    "name": "Silver Cross Necklace",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "boys",
+    "id": "i23"
+  },
+  {
+    "path": "assets/images/clothes/boys/accessories/photo_5801111837817378655_y.jpg",
+    "name": "Black Sunglasses",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i24"
+  },
+  {
+    "path": "assets/images/clothes/boys/jalabiya/photo_5801111837817378723_y.jpg",
+    "name": "Brown Traditional Jalabiya",
+    "type": "traditional",
+    "color": "brown",
+    "season": "all",
+    "gender": "boys",
+    "id": "i25"
+  },
+  {
+    "path": "assets/images/clothes/boys/jalabiya/photo_5801111837817378724_y.jpg",
+    "name": "Charcoal Traditional Jalabiya",
+    "type": "traditional",
+    "color": "charcoal",
+    "season": "all",
+    "gender": "boys",
+    "id": "i26"
+  },
+  {
+    "path": "assets/images/clothes/boys/jalabiya/photo_5801111837817378725_x.jpg",
+    "name": "White Traditional Jalabiya",
+    "type": "traditional",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i27"
+  },
+  {
+    "path": "assets/images/clothes/boys/jalabiya/photo_5801111837817378726_y.jpg",
+    "name": "Black Traditional Jalabiya with Gold Trim",
+    "type": "traditional",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i28"
+  },
+  {
+    "path": "assets/images/clothes/boys/jalabiya/photo_5801111837817378727_y.jpg",
+    "name": "Black Traditional Jalabiya",
+    "type": "traditional",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i29"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/Young Man in Burgundy Quarter-Zip Outfit.png",
+    "name": "Burgundy Quarter-Zip Casual Outfit",
+    "type": "outfit",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "boys",
+    "id": "i30"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378692_y.jpg",
+    "name": "Grey Blazer Smart-Casual Outfit",
+    "type": "outfit",
+    "color": "grey",
+    "season": "all",
+    "gender": "boys",
+    "id": "i31"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378693_y.jpg",
+    "name": "Black Leather Jacket Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i32"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378694_y.jpg",
+    "name": "Black Formal Suit Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i33"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378695_y.jpg",
+    "name": "All-Black Casual Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i34"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378696_y.jpg",
+    "name": "Black Jacket and Grey Trousers Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i35"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378697_x.jpg",
+    "name": "Black Hoodie and Jeans Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i36"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378698_y.jpg",
+    "name": "Beige Sweatshirt and Black Joggers Outfit",
+    "type": "outfit",
+    "color": "beige",
+    "season": "all",
+    "gender": "boys",
+    "id": "i37"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378699_y.jpg",
+    "name": "Brown Jacket and Black Trousers Outfit",
+    "type": "outfit",
+    "color": "brown",
+    "season": "all",
+    "gender": "boys",
+    "id": "i38"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378700_y.jpg",
+    "name": "White T-Shirt and Grey Trousers Outfit",
+    "type": "outfit",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i39"
+  },
+  {
+    "path": "assets/images/clothes/boys/outfits/photo_5801111837817378701_y.jpg",
+    "name": "Beige Cardigan and Black Trousers Outfit",
+    "type": "outfit",
+    "color": "beige",
+    "season": "all",
+    "gender": "boys",
+    "id": "i40"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378702_y.jpg",
+    "name": "Dark Blue Straight-Leg Jeans",
+    "type": "bottom",
+    "color": "blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i6"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378703_y.jpg",
+    "name": "Light Blue Wide-Leg Jeans",
+    "type": "bottom",
+    "color": "light blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i7"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378704_x.jpg",
+    "name": "Black Baggy Jeans",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i8"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378705_y.jpg",
+    "name": "Black Joggers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i9"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378706_y.jpg",
+    "name": "Black and White Plaid Trousers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i41"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378707_y.jpg",
+    "name": "Medium Blue Straight-Leg Jeans",
+    "type": "bottom",
+    "color": "blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i42"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378708_y.jpg",
+    "name": "Cream Straight-Leg Trousers",
+    "type": "bottom",
+    "color": "cream",
+    "season": "all",
+    "gender": "boys",
+    "id": "i43"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378709_y.jpg",
+    "name": "Black Straight-Leg Trousers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i44"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378710_y.jpg",
+    "name": "Taupe Wide-Leg Trousers",
+    "type": "bottom",
+    "color": "taupe",
+    "season": "all",
+    "gender": "boys",
+    "id": "i45"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378711_y.jpg",
+    "name": "Light Blue Baggy Jeans",
+    "type": "bottom",
+    "color": "light blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i46"
+  },
+  {
+    "path": "assets/images/clothes/boys/pants/photo_5801111837817378712_y.jpg",
+    "name": "Brown Wide-Leg Trousers",
+    "type": "bottom",
+    "color": "brown",
+    "season": "all",
+    "gender": "boys",
+    "id": "i47"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378677_x.jpg",
+    "name": "Light Blue Button-Down Shirt",
+    "type": "top",
+    "color": "light blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i1"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378678_y.jpg",
+    "name": "Blue and White Striped Short-Sleeve Shirt",
+    "type": "top",
+    "color": "blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i3"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378679_y.jpg",
+    "name": "Cream and Navy Striped Shirt",
+    "type": "top",
+    "color": "cream",
+    "season": "all",
+    "gender": "boys",
+    "id": "i4"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378680_y.jpg",
+    "name": "White Sports Jersey",
+    "type": "top",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i15"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378681_x.jpg",
+    "name": "Blue and Red Football Jersey",
+    "type": "top",
+    "color": "blue",
+    "season": "all",
+    "gender": "boys",
+    "id": "i16"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378682_y.jpg",
+    "name": "Dark Brown Short-Sleeve Shirt",
+    "type": "top",
+    "color": "brown",
+    "season": "all",
+    "gender": "boys",
+    "id": "i48"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378683_x.jpg",
+    "name": "Navy T-Shirt",
+    "type": "top",
+    "color": "navy",
+    "season": "all",
+    "gender": "boys",
+    "id": "i49"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378684_y.jpg",
+    "name": "Cream T-Shirt with Burgundy Trim",
+    "type": "top",
+    "color": "cream",
+    "season": "all",
+    "gender": "boys",
+    "id": "i50"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378685_y.jpg",
+    "name": "Grey Sports T-Shirt",
+    "type": "top",
+    "color": "grey",
+    "season": "all",
+    "gender": "boys",
+    "id": "i51"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378686_x.jpg",
+    "name": "White Button-Down Shirt",
+    "type": "top",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i52"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378687_x.jpg",
+    "name": "Black Button-Down Shirt",
+    "type": "top",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i53"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378688_y.jpg",
+    "name": "Burgundy Button-Down Shirt",
+    "type": "top",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "boys",
+    "id": "i54"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378689_y.jpg",
+    "name": "Olive Green Button-Down Shirt",
+    "type": "top",
+    "color": "olive",
+    "season": "all",
+    "gender": "boys",
+    "id": "i55"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378690_y.jpg",
+    "name": "Brown Polo Shirt",
+    "type": "top",
+    "color": "brown",
+    "season": "all",
+    "gender": "boys",
+    "id": "i56"
+  },
+  {
+    "path": "assets/images/clothes/boys/shirts/photo_5801111837817378691_x.jpg",
+    "name": "Beige Sports T-Shirt",
+    "type": "top",
+    "color": "beige",
+    "season": "all",
+    "gender": "boys",
+    "id": "i57"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5800838420199314872_y.jpg",
+    "name": "White Sneakers with Burgundy Details",
+    "type": "shoes",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i10"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5800838420199314873_y.jpg",
+    "name": "White and Burgundy Sport Sneakers",
+    "type": "shoes",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i11"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5800838420199314877_x.jpg",
+    "name": "White Adidas-Style Sneakers",
+    "type": "shoes",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i58"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5800838420199314878_x.jpg",
+    "name": "Beige and White Chunky Sneakers",
+    "type": "shoes",
+    "color": "beige",
+    "season": "all",
+    "gender": "boys",
+    "id": "i59"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378643_x.jpg",
+    "name": "Black and White Low-Top Sneakers",
+    "type": "shoes",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i60"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378666_x.jpg",
+    "name": "Black Leather Dress Shoes",
+    "type": "shoes",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i61"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378667_x.jpg",
+    "name": "White Running Sneakers",
+    "type": "shoes",
+    "color": "white",
+    "season": "all",
+    "gender": "boys",
+    "id": "i62"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378668_x.jpg",
+    "name": "Black Casual Sneakers",
+    "type": "shoes",
+    "color": "black",
+    "season": "all",
+    "gender": "boys",
+    "id": "i63"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378671_y.jpg",
+    "name": "Tan Work Boots",
+    "type": "shoes",
+    "color": "tan",
+    "season": "all",
+    "gender": "boys",
+    "id": "i64"
+  },
+  {
+    "path": "assets/images/clothes/boys/shoes/photo_5801111837817378672_x.jpg",
+    "name": "Burgundy and White Sneakers",
+    "type": "shoes",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "boys",
+    "id": "i65"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378617_y.jpg",
+    "name": "Brown Pullover Hoodie",
+    "type": "top",
+    "color": "brown",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i2"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378620_x.jpg",
+    "name": "Charcoal Zip-Up Hoodie",
+    "type": "top",
+    "color": "charcoal",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i5"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378621_y.jpg",
+    "name": "Cream Pullover Hoodie",
+    "type": "top",
+    "color": "cream",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i66"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378622_x.jpg",
+    "name": "Dark Green Cable-Knit Sweater",
+    "type": "top",
+    "color": "green",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i67"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378623_y.jpg",
+    "name": "Navy Quarter-Zip Sweater",
+    "type": "top",
+    "color": "navy",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i68"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378624_x.jpg",
+    "name": "Black Quarter-Zip Sweater",
+    "type": "top",
+    "color": "black",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i69"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378625_x.jpg",
+    "name": "Blue Striped Overshirt",
+    "type": "top",
+    "color": "blue",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i70"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378627_y.jpg",
+    "name": "Brown Pullover Hoodie",
+    "type": "top",
+    "color": "brown",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i71"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378628_y.jpg",
+    "name": "Black and Grey Plaid Overshirt",
+    "type": "top",
+    "color": "black",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i72"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378629_y.jpg",
+    "name": "Grey Crewneck Sweater",
+    "type": "top",
+    "color": "grey",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i73"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378631_y.jpg",
+    "name": "Cream New York Hoodie",
+    "type": "top",
+    "color": "cream",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i74"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378632_y.jpg",
+    "name": "Charcoal Zip-Up Jacket",
+    "type": "outer",
+    "color": "charcoal",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i75"
+  },
+  {
+    "path": "assets/images/clothes/boys/winter tops/photo_5801111837817378633_y.jpg",
+    "name": "Grey Button-Down Overshirt",
+    "type": "top",
+    "color": "grey",
+    "season": "winter",
+    "gender": "boys",
+    "id": "i76"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378526_x.jpg",
+    "name": "Brown Claw Hair Clip",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i77"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378527_y.jpg",
+    "name": "Gold and Black Statement Bracelet",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i78"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378528_x.jpg",
+    "name": "Navy Shoulder Bag",
+    "type": "accessory",
+    "color": "navy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i79"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378529_y.jpg",
+    "name": "Dark Brown Hobo Bag",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i80"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378530_x.jpg",
+    "name": "Gold Charm Necklace",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i81"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378531_y.jpg",
+    "name": "Gold Stackable Rings",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i82"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378532_x.jpg",
+    "name": "Brown Leather Belt",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i83"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378533_x.jpg",
+    "name": "Burgundy Rectangular Watch",
+    "type": "accessory",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i84"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378534_y.jpg",
+    "name": "Burgundy Mini Handbag",
+    "type": "accessory",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i85"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378535_x.jpg",
+    "name": "Brown Shoulder Bag",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i86"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378536_x.jpg",
+    "name": "Tortoiseshell Glasses",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i87"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378537_x.jpg",
+    "name": "Gold Hoop Earrings",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i88"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378538_x.jpg",
+    "name": "Layered Gold Necklace",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i89"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378539_y.jpg",
+    "name": "Silver Statement Necklace Set",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i90"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378540_y.jpg",
+    "name": "Silver Pendant Necklace",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i91"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378541_y.jpg",
+    "name": "Gold Necklace Product Screenshot",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i92"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378542_x.jpg",
+    "name": "Gold Watch with Black Strap",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i93"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378543_x (1).jpg",
+    "name": "Gold Rectangular Watch",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i94"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378544_x (1).jpg",
+    "name": "Brown Oval Sunglasses",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i95"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378545_y (1).jpg",
+    "name": "Silver Solitaire Ring",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i96"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378546_x.jpg",
+    "name": "Silver Chain Bracelet Set",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i97"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378547_y.jpg",
+    "name": "Silver Pendant Necklace",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i98"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378548_x.jpg",
+    "name": "Layered Star Necklace",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i99"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378549_y.jpg",
+    "name": "Silver Necklace Product Screenshot",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i100"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378550_y.jpg",
+    "name": "Layered Silver Necklace",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i101"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378551_x.jpg",
+    "name": "Silver Ring",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i102"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378552_x.jpg",
+    "name": "Silver Butterfly Bracelet",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i103"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378553_x.jpg",
+    "name": "Gold Link Watch",
+    "type": "accessory",
+    "color": "gold",
+    "season": "all",
+    "gender": "girls",
+    "id": "i104"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378554_x.jpg",
+    "name": "Silver Crystal Watch",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i105"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378555_y.jpg",
+    "name": "Silver Flower Ring",
+    "type": "accessory",
+    "color": "silver",
+    "season": "all",
+    "gender": "girls",
+    "id": "i106"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378573_y.jpg",
+    "name": "Brown Shoulder Bag",
+    "type": "accessory",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i107"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378574_x.jpg",
+    "name": "Ivory Shoulder Bag",
+    "type": "accessory",
+    "color": "ivory",
+    "season": "all",
+    "gender": "girls",
+    "id": "i108"
+  },
+  {
+    "path": "assets/images/clothes/girls/accessories/photo_5801111837817378575_y.jpg",
+    "name": "Black Shoulder Bag",
+    "type": "accessory",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i109"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/Elegant_Black_Wide_Leg_Pants_Aesthetic_Modest_Trousers_for_Women.jpg",
+    "name": "Black Wide-Leg Trousers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i110"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/Vintage Bow Detail Wide Leg Jeans _ Trendy Denim Outfit.jpg",
+    "name": "Blue Bow-Detail Wide-Leg Jeans",
+    "type": "bottom",
+    "color": "blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i111"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/download (18).jpg",
+    "name": "White Wrap Maxi Skirt",
+    "type": "bottom",
+    "color": "white",
+    "season": "all",
+    "gender": "girls",
+    "id": "i112"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/download (19).jpg",
+    "name": "Black Baggy Joggers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i113"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/download (20).jpg",
+    "name": "Black Baggy Jeans",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i114"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/download (21).jpg",
+    "name": "Black Flared Trousers",
+    "type": "bottom",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i115"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5800838420199314815_y.jpg",
+    "name": "Yellow Pleated Maxi Skirt",
+    "type": "bottom",
+    "color": "yellow",
+    "season": "all",
+    "gender": "girls",
+    "id": "i116"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5800838420199314816_y.jpg",
+    "name": "Navy Wrap Maxi Skirt",
+    "type": "bottom",
+    "color": "navy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i117"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5800838420199314817_y.jpg",
+    "name": "Brown Fitted Midi Skirt",
+    "type": "bottom",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i118"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378601_y.jpg",
+    "name": "Light Blue Wide-Leg Jeans",
+    "type": "bottom",
+    "color": "light blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i119"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378602_y.jpg",
+    "name": "Pink Tiered Maxi Skirt",
+    "type": "bottom",
+    "color": "pink",
+    "season": "all",
+    "gender": "girls",
+    "id": "i120"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378603_y.jpg",
+    "name": "Grey Sweatpants",
+    "type": "bottom",
+    "color": "grey",
+    "season": "all",
+    "gender": "girls",
+    "id": "i121"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378604_y.jpg",
+    "name": "Brown Pleated Mini Skirt",
+    "type": "bottom",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i122"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378605_y.jpg",
+    "name": "Dark Blue Straight-Leg Jeans",
+    "type": "bottom",
+    "color": "blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i123"
+  },
+  {
+    "path": "assets/images/clothes/girls/bottoms/photo_5801111837817378606_y.jpg",
+    "name": "Blue Flared Jeans",
+    "type": "bottom",
+    "color": "blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i124"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378412_x.jpg",
+    "name": "Black Off-Shoulder Maxi Dress",
+    "type": "dress",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i125"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378413_y.jpg",
+    "name": "Ivory Ruched Maxi Dress",
+    "type": "dress",
+    "color": "ivory",
+    "season": "all",
+    "gender": "girls",
+    "id": "i126"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378414_y.jpg",
+    "name": "Light Blue Ruched Maxi Dress",
+    "type": "dress",
+    "color": "light blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i127"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378415_y.jpg",
+    "name": "Sage Green Strappy Midi Dress",
+    "type": "dress",
+    "color": "sage",
+    "season": "all",
+    "gender": "girls",
+    "id": "i128"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378416_y.jpg",
+    "name": "White Polka-Dot Midi Dress",
+    "type": "dress",
+    "color": "white",
+    "season": "all",
+    "gender": "girls",
+    "id": "i129"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378417_y.jpg",
+    "name": "Ivory Sleeveless Maxi Dress",
+    "type": "dress",
+    "color": "ivory",
+    "season": "all",
+    "gender": "girls",
+    "id": "i130"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378418_y.jpg",
+    "name": "Sage Green Puff-Sleeve Dress",
+    "type": "dress",
+    "color": "sage",
+    "season": "all",
+    "gender": "girls",
+    "id": "i131"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378419_y.jpg",
+    "name": "Burgundy Sleeveless Maxi Dress",
+    "type": "dress",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i132"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378420_y.jpg",
+    "name": "White Floral Puff-Sleeve Dress",
+    "type": "dress",
+    "color": "white",
+    "season": "all",
+    "gender": "girls",
+    "id": "i133"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378421_y.jpg",
+    "name": "Cream Floral Midi Dress",
+    "type": "dress",
+    "color": "cream",
+    "season": "all",
+    "gender": "girls",
+    "id": "i134"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378422_y.jpg",
+    "name": "Ivory Draped Maxi Dress",
+    "type": "dress",
+    "color": "ivory",
+    "season": "all",
+    "gender": "girls",
+    "id": "i135"
+  },
+  {
+    "path": "assets/images/clothes/girls/dresses/photo_5801111837817378423_y.jpg",
+    "name": "Burgundy Long-Sleeve Mini Dress",
+    "type": "dress",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i136"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/Hijab #L01f495.jpg",
+    "name": "Dusty Pink Hijab",
+    "type": "hijab",
+    "color": "pink",
+    "season": "all",
+    "gender": "girls",
+    "id": "i137"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314786_y.jpg",
+    "name": "White Draped Hijab",
+    "type": "hijab",
+    "color": "white",
+    "season": "all",
+    "gender": "girls",
+    "id": "i138"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314787_y.jpg",
+    "name": "Brown and Pink Printed Hijab",
+    "type": "hijab",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i139"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314790_y.jpg",
+    "name": "Light Blue Draped Hijab",
+    "type": "hijab",
+    "color": "light blue",
+    "season": "all",
+    "gender": "girls",
+    "id": "i140"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314791_y.jpg",
+    "name": "Brown and Pink Printed Hijab",
+    "type": "hijab",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i141"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314792_y.jpg",
+    "name": "Dusty Rose Hijab",
+    "type": "hijab",
+    "color": "dusty rose",
+    "season": "all",
+    "gender": "girls",
+    "id": "i142"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314793_y.jpg",
+    "name": "Burgundy Hijab",
+    "type": "hijab",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i143"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5800838420199314794_y.jpg",
+    "name": "Sage Green Hijab",
+    "type": "hijab",
+    "color": "sage",
+    "season": "all",
+    "gender": "girls",
+    "id": "i144"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378515_x.jpg",
+    "name": "Chocolate Brown Hijab",
+    "type": "hijab",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i145"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378516_y.jpg",
+    "name": "Ivory Hijab",
+    "type": "hijab",
+    "color": "ivory",
+    "season": "all",
+    "gender": "girls",
+    "id": "i146"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378517_x.jpg",
+    "name": "Multicolor Printed Hijab",
+    "type": "hijab",
+    "color": "multicolor",
+    "season": "all",
+    "gender": "girls",
+    "id": "i147"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378518_x.jpg",
+    "name": "Black Hijab",
+    "type": "hijab",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i148"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378519_x.jpg",
+    "name": "Light Grey Hijab",
+    "type": "hijab",
+    "color": "grey",
+    "season": "all",
+    "gender": "girls",
+    "id": "i149"
+  },
+  {
+    "path": "assets/images/clothes/girls/hijab/photo_5801111837817378520_y.jpg",
+    "name": "Black Polka-Dot Hijab",
+    "type": "hijab",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i150"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378583_y.jpg",
+    "name": "Beige Blazer and Navy Jeans Outfit",
+    "type": "outfit",
+    "color": "beige",
+    "season": "all",
+    "gender": "girls",
+    "id": "i151"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378584_y.jpg",
+    "name": "Brown Jacket and Blue Jeans Outfit",
+    "type": "outfit",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i152"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378585_y.jpg",
+    "name": "Brown Jacket and Wide-Leg Jeans Outfit",
+    "type": "outfit",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i153"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378586_y.jpg",
+    "name": "Taupe Belted Wide-Leg Outfit",
+    "type": "outfit",
+    "color": "taupe",
+    "season": "all",
+    "gender": "girls",
+    "id": "i154"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378587_y.jpg",
+    "name": "Brown Blouse and Cream Trousers Outfit",
+    "type": "outfit",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i155"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378588_y.jpg",
+    "name": "Brown Top and Cream Trousers Outfit",
+    "type": "outfit",
+    "color": "brown",
+    "season": "all",
+    "gender": "girls",
+    "id": "i156"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378589_y.jpg",
+    "name": "Beige Blazer and Cream Trousers Outfit",
+    "type": "outfit",
+    "color": "beige",
+    "season": "all",
+    "gender": "girls",
+    "id": "i157"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378590_y (1).jpg",
+    "name": "Grey Sweatshirt and Black Trousers Outfit",
+    "type": "outfit",
+    "color": "grey",
+    "season": "all",
+    "gender": "girls",
+    "id": "i158"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378590_y.jpg",
+    "name": "Grey Sweatshirt and Black Trousers Outfit",
+    "type": "outfit",
+    "color": "grey",
+    "season": "all",
+    "gender": "girls",
+    "id": "i159"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378591_y.jpg",
+    "name": "Navy Top and Grey Trousers Outfit",
+    "type": "outfit",
+    "color": "navy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i160"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378592_y.jpg",
+    "name": "Navy Sweatshirt and Blue Jeans Outfit",
+    "type": "outfit",
+    "color": "navy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i161"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378593_y.jpg",
+    "name": "Pink Top and Cream Trousers Outfit",
+    "type": "outfit",
+    "color": "pink",
+    "season": "all",
+    "gender": "girls",
+    "id": "i162"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378594_y.jpg",
+    "name": "Black Top and Blue Jeans Outfit",
+    "type": "outfit",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i163"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378595_y.jpg",
+    "name": "Green Top and Cream Trousers Outfit",
+    "type": "outfit",
+    "color": "green",
+    "season": "all",
+    "gender": "girls",
+    "id": "i164"
+  },
+  {
+    "path": "assets/images/clothes/girls/outfits/photo_5801111837817378596_y.jpg",
+    "name": "Grey Jacket and Blue Jeans Outfit",
+    "type": "outfit",
+    "color": "grey",
+    "season": "all",
+    "gender": "girls",
+    "id": "i165"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378563_y.jpg",
+    "name": "Taupe Slide Sandals",
+    "type": "shoes",
+    "color": "taupe",
+    "season": "all",
+    "gender": "girls",
+    "id": "i166"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378564_x.jpg",
+    "name": "Navy and White Sport Sneakers",
+    "type": "shoes",
+    "color": "navy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i167"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378565_x.jpg",
+    "name": "Beige Suede Platform Slippers",
+    "type": "shoes",
+    "color": "beige",
+    "season": "all",
+    "gender": "girls",
+    "id": "i168"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378566_y.jpg",
+    "name": "Burgundy Pointed Slingback Heels",
+    "type": "shoes",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i169"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378567_y.jpg",
+    "name": "Burgundy Ballet Flats",
+    "type": "shoes",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i170"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378568_x.jpg",
+    "name": "Cream and Brown Retro Sneakers",
+    "type": "shoes",
+    "color": "cream",
+    "season": "all",
+    "gender": "girls",
+    "id": "i171"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378569_x.jpg",
+    "name": "Beige Chunky Sneakers",
+    "type": "shoes",
+    "color": "beige",
+    "season": "all",
+    "gender": "girls",
+    "id": "i172"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378570_y.jpg",
+    "name": "Burgundy and White Sport Sneakers",
+    "type": "shoes",
+    "color": "burgundy",
+    "season": "all",
+    "gender": "girls",
+    "id": "i173"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378571_y.jpg",
+    "name": "Beige Pointed Heels",
+    "type": "shoes",
+    "color": "beige",
+    "season": "all",
+    "gender": "girls",
+    "id": "i174"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378572_y.jpg",
+    "name": "Nude Pointed-Toe Pumps",
+    "type": "shoes",
+    "color": "nude",
+    "season": "all",
+    "gender": "girls",
+    "id": "i175"
+  },
+  {
+    "path": "assets/images/clothes/girls/shoes/photo_5801111837817378669_x.jpg",
+    "name": "Black Strappy Heeled Sandals",
+    "type": "shoes",
+    "color": "black",
+    "season": "all",
+    "gender": "girls",
+    "id": "i176"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/Hijab #L01f495.jpg",
+    "name": "Dusty Pink Hijab",
+    "type": "hijab",
+    "color": "pink",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i177"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/download (16).jpg",
+    "name": "White Button-Down Shirt with Corset Belt",
+    "type": "top",
+    "color": "white",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i178"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5800838420199314783_y.jpg",
+    "name": "Pink Puff-Sleeve Blouse",
+    "type": "top",
+    "color": "pink",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i179"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5800838420199314784_x.jpg",
+    "name": "Brown Tie-Front Blouse",
+    "type": "top",
+    "color": "brown",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i180"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378439_y.jpg",
+    "name": "Rust Wrap Blouse",
+    "type": "top",
+    "color": "rust",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i181"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378440_x (1).jpg",
+    "name": "Dusty Rose Wrap Blouse",
+    "type": "top",
+    "color": "rose",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i182"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378440_x.jpg",
+    "name": "Dusty Rose Wrap Blouse",
+    "type": "top",
+    "color": "rose",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i183"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378441_y (1).jpg",
+    "name": "Ivory Ruched Off-Shoulder Top",
+    "type": "top",
+    "color": "ivory",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i184"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378441_y.jpg",
+    "name": "Ivory Ruched Off-Shoulder Top",
+    "type": "top",
+    "color": "ivory",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i185"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378442_x (1).jpg",
+    "name": "Beige Ruched Long-Sleeve Top",
+    "type": "top",
+    "color": "beige",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i186"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378442_x.jpg",
+    "name": "Beige Ruched Long-Sleeve Top",
+    "type": "top",
+    "color": "beige",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i187"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378443_x (1).jpg",
+    "name": "Black Wrap Top",
+    "type": "top",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i188"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378443_x.jpg",
+    "name": "Black Wrap Top",
+    "type": "top",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i189"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378444_x (1).jpg",
+    "name": "Navy Wrap Blouse",
+    "type": "top",
+    "color": "navy",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i190"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378444_x.jpg",
+    "name": "Navy Wrap Blouse",
+    "type": "top",
+    "color": "navy",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i191"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378445_y (1).jpg",
+    "name": "Teal Wrap Blouse",
+    "type": "top",
+    "color": "teal",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i192"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378445_y.jpg",
+    "name": "Teal Wrap Blouse",
+    "type": "top",
+    "color": "teal",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i193"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378446_x (1).jpg",
+    "name": "Olive Green Off-Shoulder Top",
+    "type": "top",
+    "color": "olive",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i194"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378446_x.jpg",
+    "name": "Olive Green Off-Shoulder Top",
+    "type": "top",
+    "color": "olive",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i195"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378447_y (1).jpg",
+    "name": "White Fitted T-Shirt",
+    "type": "top",
+    "color": "white",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i196"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378447_y.jpg",
+    "name": "White Fitted T-Shirt",
+    "type": "top",
+    "color": "white",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i197"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378448_x (1).jpg",
+    "name": "Lilac Asymmetric Long-Sleeve Top",
+    "type": "top",
+    "color": "lilac",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i198"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378448_x.jpg",
+    "name": "Lilac Asymmetric Long-Sleeve Top",
+    "type": "top",
+    "color": "lilac",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i199"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378449_y.jpg",
+    "name": "Light Blue Off-Shoulder Top",
+    "type": "top",
+    "color": "light blue",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i200"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378450_x.jpg",
+    "name": "Pink Off-Shoulder Top",
+    "type": "top",
+    "color": "pink",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i201"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378451_x.jpg",
+    "name": "Burgundy Long-Sleeve Top",
+    "type": "top",
+    "color": "burgundy",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i202"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378452_x.jpg",
+    "name": "Beige Square-Neck Top",
+    "type": "top",
+    "color": "beige",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i203"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378453_y.jpg",
+    "name": "Brown Fitted Top",
+    "type": "top",
+    "color": "brown",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i204"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378454_x.jpg",
+    "name": "Black Wrap Mini Skirt",
+    "type": "bottom",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i205"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378455_x.jpg",
+    "name": "Cream Wrap Mini Skirt",
+    "type": "bottom",
+    "color": "cream",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i206"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378456_y.jpg",
+    "name": "Cream Ruched Skirt",
+    "type": "bottom",
+    "color": "cream",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i207"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378457_y.jpg",
+    "name": "Light Blue V-Neck T-Shirt",
+    "type": "top",
+    "color": "light blue",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i208"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378458_x.jpg",
+    "name": "Olive Green V-Neck Top",
+    "type": "top",
+    "color": "olive",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i209"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378459_x.jpg",
+    "name": "Sage Green Ruched Top",
+    "type": "top",
+    "color": "sage",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i210"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378460_x.jpg",
+    "name": "Brown Bustier Top",
+    "type": "top",
+    "color": "brown",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i211"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378503_y.jpg",
+    "name": "Black Sports Jersey",
+    "type": "top",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i212"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378504_x.jpg",
+    "name": "Burgundy Sports Jersey",
+    "type": "top",
+    "color": "burgundy",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i213"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378505_y.jpg",
+    "name": "White Sports Jersey",
+    "type": "top",
+    "color": "white",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i214"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378506_y.jpg",
+    "name": "Black and Gold Sports Jersey",
+    "type": "top",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i215"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378507_x.jpg",
+    "name": "Navy Fitted T-Shirt",
+    "type": "top",
+    "color": "navy",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i216"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378509_x.jpg",
+    "name": "White Sports Jersey",
+    "type": "top",
+    "color": "white",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i217"
+  },
+  {
+    "path": "assets/images/clothes/girls/summer tops/photo_5801111837817378510_x.jpg",
+    "name": "Black Tank Top",
+    "type": "top",
+    "color": "black",
+    "season": "summer",
+    "gender": "girls",
+    "id": "i218"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378479_y.jpg",
+    "name": "Cream Cropped Trench Jacket",
+    "type": "outer",
+    "color": "cream",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i219"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378480_x.jpg",
+    "name": "Brown Cropped Hoodie",
+    "type": "top",
+    "color": "brown",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i220"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378481_y.jpg",
+    "name": "Ivory Button Cardigan",
+    "type": "top",
+    "color": "ivory",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i221"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378482_y.jpg",
+    "name": "Taupe Button Cardigan",
+    "type": "top",
+    "color": "taupe",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i222"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378483_x.jpg",
+    "name": "Beige Cable-Knit Cardigan",
+    "type": "top",
+    "color": "beige",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i223"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378484_x.jpg",
+    "name": "Brown Cropped Bomber Jacket",
+    "type": "outer",
+    "color": "brown",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i224"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378485_y.jpg",
+    "name": "Burgundy Cropped Jacket",
+    "type": "outer",
+    "color": "burgundy",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i225"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378486_y.jpg",
+    "name": "Beige Belted Trench Coat",
+    "type": "outer",
+    "color": "beige",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i226"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378487_y.jpg",
+    "name": "Grey Graphic Sweatshirt",
+    "type": "top",
+    "color": "grey",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i227"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378488_y.jpg",
+    "name": "Burgundy Crewneck Sweater",
+    "type": "top",
+    "color": "burgundy",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i228"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378489_y.jpg",
+    "name": "Brown Faux-Fur Vest",
+    "type": "outer",
+    "color": "brown",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i229"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378490_y.jpg",
+    "name": "Black Puffer Jacket",
+    "type": "outer",
+    "color": "black",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i230"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378491_y.jpg",
+    "name": "Black Graphic Sweatshirt",
+    "type": "top",
+    "color": "black",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i231"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378492_y.jpg",
+    "name": "Black Cropped Leather Jacket",
+    "type": "outer",
+    "color": "black",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i232"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378493_y.jpg",
+    "name": "Black Cropped Puffer Jacket",
+    "type": "outer",
+    "color": "black",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i233"
+  },
+  {
+    "path": "assets/images/clothes/girls/winter/photo_5801111837817378494_x.jpg",
+    "name": "Brown Leather Jacket",
+    "type": "outer",
+    "color": "brown",
+    "season": "winter",
+    "gender": "girls",
+    "id": "i234"
+  }
+]
