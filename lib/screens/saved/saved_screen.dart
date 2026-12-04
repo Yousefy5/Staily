@@ -201,7 +201,7 @@ class _SavedPieces extends StatelessWidget {
             mainAxisSpacing: gap,
             crossAxisSpacing: gap,
             // Square image + text/heart row.
-            mainAxisExtent: cardWidth + 84,
+            mainAxisExtent: cardWidth + 120,
           ),
           itemCount: items.length,
           itemBuilder: (context, index) {

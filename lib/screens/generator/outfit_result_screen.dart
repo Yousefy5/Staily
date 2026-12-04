@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../data/app_repository.dart';
+import '../../models/clothing_item.dart';
 import '../../models/outfit.dart';
 import '../../providers/outfit_provider.dart';
 
@@ -13,11 +14,29 @@ class OutfitResultScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = context.read<AppRepository>().getClothingItems();
-    String nameOf(String id) {
+    ClothingItem? itemOf(String id) {
       for (final i in items) {
-        if (i.id == id) return i.name;
+        if (i.id == id) return i;
       }
-      return id;
+      return null;
+    }
+
+    Widget imageOf(ClothingItem? item) {
+      const fallback = Icon(Icons.checkroom, size: 32);
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: SizedBox(
+          width: 72,
+          height: 72,
+          child: item == null
+              ? const Center(child: fallback)
+              : Image.asset(
+                  item.imagePath,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const Center(child: fallback),
+                ),
+        ),
+      );
     }
 
     return Scaffold(
@@ -28,10 +47,26 @@ class OutfitResultScreen extends StatelessWidget {
           Text('${outfit.occasion} · ${outfit.style} · ${outfit.weather}'),
           const SizedBox(height: 16),
           for (final p in outfit.pieces)
-            ListTile(
-              leading: const Icon(Icons.checkroom),
-              title: Text(nameOf(p.clothingItemId)),
-              subtitle: Text(p.role),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(
+                children: [
+                  imageOf(itemOf(p.clothingItemId)),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          itemOf(p.clothingItemId)?.name ?? p.clothingItemId,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        Text(p.role),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           const SizedBox(height: 16),
           ElevatedButton(
