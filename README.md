@@ -1,6 +1,6 @@
 # St(AI)ly
 
-A wardrobe app for Flutter. Add your clothes once, and St(AI)ly builds outfits for you, even from a single piece, using the weather, the occasion and your style.
+Wardrobe app built with Flutter. Add your clothes once, and St(AI)ly builds outfits for you, even from a single piece, using the weather, the occasion and your style.
 
 **Mobile Application Training (CIT3200) · Group 9**
 Arab Academy for Science, Technology and Maritime Transport, College of Computing and Information Technology
