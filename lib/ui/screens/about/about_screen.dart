@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 
-class AboutScreen extends StatelessWidget {
-  const AboutScreen({Key? key}) : super(key: key);
+import 'package:staily_app/ui/theme/app_theme.dart';
 
-  static const Color _brown = Color(0xFFB5643C);
+class AboutScreen extends StatelessWidget {
+  const AboutScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final bool isDark = Theme.of(context).brightness == Brightness.dark;
-    final Color bg = isDark ? const Color(0xFF1E1B18) : const Color(0xFFEDE8DC);
-    final Color card = isDark ? const Color(0xFF2A2622) : const Color(0xFFF6F3EC);
-    final Color border = isDark ? const Color(0xFF3A342E) : const Color(0xFFDDD6C6);
-    final Color text = isDark ? const Color(0xFFF2EEE6) : const Color(0xFF1B1A17);
-    final Color subText = isDark ? const Color(0xFFA39D90) : const Color(0xFF6B665C);
+    final StailyWarmPalette palette = StailyWarmPalette.of(context);
+    final Color bg = palette.bg;
+    final Color card = palette.card;
+    final Color border = palette.border;
+    final Color text = palette.text;
+    final Color subText = palette.subText;
+    final Color brown = palette.accent;
+    final Color onBrown = palette.onAccent;
 
     final List<String> steps = [
       'Add your clothes with a photo and a few tags',
@@ -62,11 +64,11 @@ class AboutScreen extends StatelessWidget {
                 width: 108,
                 height: 108,
                 decoration: BoxDecoration(
-                  color: _brown,
+                  color: brown,
                   borderRadius: BorderRadius.circular(28),
                 ),
-                child: const Icon(Icons.checkroom_outlined,
-                    size: 52, color: Colors.white),
+                child: Icon(Icons.checkroom_outlined,
+                    size: 52, color: onBrown),
               ),
               const SizedBox(height: 20),
               Text('Staily',
@@ -101,11 +103,11 @@ class AboutScreen extends StatelessWidget {
                         width: 30,
                         height: 30,
                         alignment: Alignment.center,
-                        decoration: const BoxDecoration(
-                            color: _brown, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: brown, shape: BoxShape.circle),
                         child: Text('${i + 1}',
-                            style: const TextStyle(
-                                color: Colors.white,
+                            style: TextStyle(
+                                color: onBrown,
                                 fontWeight: FontWeight.w700)),
                       ),
                       const SizedBox(width: 14),

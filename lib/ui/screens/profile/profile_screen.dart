@@ -5,28 +5,14 @@ import 'package:staily_app/ui/screens/about/about_screen.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
-
-const Color _brown = Color(0xFFB5643C);
-
-class _Pal {
-  final Color bg, card, track, text, subText, border;
-  const _Pal(this.bg, this.card, this.track, this.text, this.subText, this.border);
-
-  static const light = _Pal(Color(0xFFEDE8DC), Color(0xFFF6F3EC),
-      Color(0xFFDCD3BF), Color(0xFF1B1A17), Color(0xFF6B665C), Color(0xFFDDD6C6));
-  static const dark = _Pal(Color(0xFF1E1B18), Color(0xFF2A2622),
-      Color(0xFF3A342E), Color(0xFFF2EEE6), Color(0xFFA39D90), Color(0xFF3A342E));
-
-  static _Pal of(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? dark : light;
-}
+import 'package:staily_app/ui/theme/app_theme.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({Key? key}) : super(key: key);
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final c = _Pal.of(context);
+    final c = StailyWarmPalette.of(context);
     final profile = context.watch<ProfileProvider>().profile;
 
     return Scaffold(
@@ -120,7 +106,7 @@ class _ThemeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = _Pal.of(context);
+    final c = StailyWarmPalette.of(context);
     final bool isDark = Theme.of(context).brightness == Brightness.dark;
 
     Widget segment(String label, bool selected, ThemeMode mode) {
@@ -166,7 +152,7 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = _Pal.of(context);
+    final c = StailyWarmPalette.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(

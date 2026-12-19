@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class ClosetScreen extends StatefulWidget {
   const ClosetScreen({super.key});
@@ -109,7 +110,7 @@ class _ItemTile extends StatelessWidget {
                     child: IconButton(
                       icon: Icon(
                         item.isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: item.isFavorite ? Colors.red : null,
+                        color: item.isFavorite ? AppColors.favorite : null,
                       ),
                       onPressed: () =>
                           context.read<ClosetProvider>().toggleFavorite(item.id),

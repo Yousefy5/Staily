@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
@@ -49,8 +50,8 @@ class AnalyticsScreen extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: total == 0 ? 0 : e.value / total,
                       minHeight: 10,
-                      backgroundColor: Colors.grey.shade300,
-                      color: const Color(0xFFC8774E),
+                      backgroundColor: AppColors.progressTrack,
+                      color: AppColors.progressFill,
                       ),
                   ),
                   const SizedBox(width: 8),

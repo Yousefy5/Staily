@@ -16,6 +16,79 @@ class StailyColors extends ThemeExtension<StailyColors> {
   StailyColors lerp(StailyColors? other, double t) => this;
 }
 
+/// Warm/sepia surfaces used by the About and Profile screens.
+class StailyWarmPalette extends ThemeExtension<StailyWarmPalette> {
+  final Color bg;
+  final Color card;
+  final Color track;
+  final Color text;
+  final Color subText;
+  final Color border;
+  final Color accent;
+  final Color onAccent;
+
+  const StailyWarmPalette({
+    required this.bg,
+    required this.card,
+    required this.track,
+    required this.text,
+    required this.subText,
+    required this.border,
+    required this.accent,
+    required this.onAccent,
+  });
+
+  @override
+  StailyWarmPalette copyWith({
+    Color? bg,
+    Color? card,
+    Color? track,
+    Color? text,
+    Color? subText,
+    Color? border,
+    Color? accent,
+    Color? onAccent,
+  }) =>
+      StailyWarmPalette(
+        bg: bg ?? this.bg,
+        card: card ?? this.card,
+        track: track ?? this.track,
+        text: text ?? this.text,
+        subText: subText ?? this.subText,
+        border: border ?? this.border,
+        accent: accent ?? this.accent,
+        onAccent: onAccent ?? this.onAccent,
+      );
+
+  @override
+  StailyWarmPalette lerp(StailyWarmPalette? other, double t) => this;
+
+  static const light = StailyWarmPalette(
+    bg: AppColors.warmBgLight,
+    card: AppColors.warmCardLight,
+    track: AppColors.warmTrackLight,
+    text: AppColors.warmTextLight,
+    subText: AppColors.warmSubTextLight,
+    border: AppColors.warmBorderLight,
+    accent: AppColors.warmAccent,
+    onAccent: AppColors.onWarmAccent,
+  );
+
+  static const dark = StailyWarmPalette(
+    bg: AppColors.warmBgDark,
+    card: AppColors.warmCardDark,
+    track: AppColors.warmTrackDark,
+    text: AppColors.warmTextDark,
+    subText: AppColors.warmSubTextDark,
+    border: AppColors.warmBorderDark,
+    accent: AppColors.warmAccent,
+    onAccent: AppColors.onWarmAccent,
+  );
+
+  static StailyWarmPalette of(BuildContext context) =>
+      Theme.of(context).extension<StailyWarmPalette>() ?? light;
+}
+
 abstract class AppTheme {
   static ThemeData get light => ThemeData(
         useMaterial3: true,
@@ -49,6 +122,7 @@ abstract class AppTheme {
         ),
         extensions: const [
           StailyColors(success: AppColors.successLight),
+          StailyWarmPalette.light,
         ],
       );
 
@@ -84,6 +158,7 @@ abstract class AppTheme {
         ),
         extensions: const [
           StailyColors(success: AppColors.successDark),
+          StailyWarmPalette.dark,
         ],
       );
 }

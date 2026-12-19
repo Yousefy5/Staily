@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class ItemDetailsScreen extends StatelessWidget {
   final ClothingItem item;
@@ -14,7 +15,7 @@ class ItemDetailsScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: const TextStyle(color: Colors.grey)),
+          Text(label, style: const TextStyle(color: AppColors.mutedIcon)),
           Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
         ],
       ),
@@ -36,7 +37,7 @@ class ItemDetailsScreen extends StatelessWidget {
                 item.imagePath,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(
-                  color: Colors.grey.shade200,
+                  color: AppColors.imagePlaceholder,
                   child: const Icon(Icons.checkroom, size: 64),
                 ),
               ),
@@ -54,7 +55,7 @@ class ItemDetailsScreen extends StatelessWidget {
               ),
               Icon(
                 item.isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: item.isFavorite ? Colors.red : Colors.grey,
+                color: item.isFavorite ? AppColors.favorite : AppColors.mutedIcon,
               ),
             ],
           ),

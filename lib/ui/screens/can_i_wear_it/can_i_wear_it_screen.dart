@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class CanIWearItScreen extends StatefulWidget {
   const CanIWearItScreen({super.key});
@@ -93,7 +94,7 @@ class _CanIWearItScreenState extends State<CanIWearItScreen> {
     final ok = _seasonOk;
     final matches = all.where((i) => _item!.fitsWith.contains(i.id)).toList();
     return Card(
-      color: ok ? Colors.green.shade50 : Colors.red.shade50,
+      color: ok ? AppColors.verdictOkBg : AppColors.verdictNoBg,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -102,7 +103,7 @@ class _CanIWearItScreenState extends State<CanIWearItScreen> {
             Row(
               children: [
                 Icon(ok ? Icons.check_circle : Icons.cancel,
-                    color: ok ? Colors.green : Colors.red),
+                    color: ok ? AppColors.verdictOkFg : AppColors.verdictNoFg),
                 const SizedBox(width: 8),
                 Text(
                   ok ? 'Yes, you can wear it' : 'Not a good idea',

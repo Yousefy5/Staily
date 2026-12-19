@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class StyleItemScreen extends StatelessWidget {
   final ClothingItem item;
@@ -14,7 +15,7 @@ class StyleItemScreen extends StatelessWidget {
         path,
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Container(
-          color: Colors.grey.shade200,
+          color: AppColors.imagePlaceholder,
           child: const Icon(Icons.checkroom, size: 40),
         ),
       );

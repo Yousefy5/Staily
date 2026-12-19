@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
 import 'package:staily_app/ui/widgets/staily_button.dart';
 
@@ -189,7 +190,7 @@ class _HeroTile extends StatelessWidget {
       width: _size,
       height: _size,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.onDarkOverlay,
         borderRadius: BorderRadius.circular(AppSpacing.s16),
       ),
       child: ClipRRect(

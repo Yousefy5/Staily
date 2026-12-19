@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'package:staily_app/logic/providers/outfit_provider.dart';
 import 'package:staily_app/ui/screens/generator/outfit_result_screen.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
 
 class GeneratorScreen extends StatefulWidget {
   const GeneratorScreen({super.key});
@@ -55,8 +56,8 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
           label: Text(_cap(o)),
           selected: isOn,
           showCheckmark: false,
-          selectedColor: Colors.black87,
-          labelStyle: TextStyle(color: isOn ? Colors.white : null),
+          selectedColor: AppColors.chipSelectedBg,
+          labelStyle: TextStyle(color: isOn ? AppColors.onChipSelected : null),
           onSelected: (_) => onPick(o),
         );
       }).toList(),
