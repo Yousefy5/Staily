@@ -7,7 +7,8 @@ import 'package:staily_app/logic/providers/outfit_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
 import 'package:staily_app/ui/widgets/item_card.dart';
-import 'package:staily_app/ui/widgets/outfit_pieces.dart';
+import 'package:staily_app/ui/widgets/outfit_helpers.dart';
+import 'package:staily_app/ui/widgets/outfit_pieces_row.dart';
 import 'package:staily_app/ui/widgets/staily_card.dart';
 import 'package:staily_app/ui/widgets/staily_chip.dart';
 
