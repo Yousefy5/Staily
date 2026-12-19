@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'data/mock_app_repository.dart';
-import 'data/app_repository.dart';
-import 'providers/closet_provider.dart';
-import 'providers/outfit_provider.dart';
-import 'providers/packing_provider.dart';
-import 'providers/profile_provider.dart';
-import 'providers/theme_provider.dart';
-import 'routes/app_routes.dart';
-import 'theme/app_theme.dart';
+import 'package:staily_app/data/repositories/mock_app_repository.dart';
+import 'package:staily_app/data/repositories/app_repository.dart';
+import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/logic/providers/outfit_provider.dart';
+import 'package:staily_app/logic/providers/packing_provider.dart';
+import 'package:staily_app/logic/providers/profile_provider.dart';
+import 'package:staily_app/logic/providers/theme_provider.dart';
+import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_theme.dart';
 
 class StailyRoot extends StatefulWidget {
   final AppRepository? repository;
