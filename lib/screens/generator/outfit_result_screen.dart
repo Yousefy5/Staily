@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../data/app_repository.dart';
 import '../../models/clothing_item.dart';
@@ -40,7 +41,36 @@ class OutfitResultScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(outfit.name)),
+      appBar: AppBar(
+        title: Text(outfit.name),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            onPressed: () async {
+              final pieceNames = outfit.pieces
+                  .map(
+                    (piece) =>
+                        itemOf(piece.clothingItemId)?.name ??
+                        piece.clothingItemId,
+                  )
+                  .join('، ');
+              final message = 'إطلالتي اليوم: $pieceNames';
+
+              try {
+                await SharePlus.instance.share(
+                  ShareParams(text: message, subject: 'إطلالتي'),
+                );
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('تعذّرت مشاركة الإطلالة')),
+                  );
+                }
+              }
+            },
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
