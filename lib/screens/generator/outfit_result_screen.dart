@@ -1,3 +1,6 @@
+import 'package:flutter/rendering.dart';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -9,8 +12,9 @@ import '../../providers/outfit_provider.dart';
 
 class OutfitResultScreen extends StatelessWidget {
   final Outfit outfit;
+  final GlobalKey _outfitPiecesKey = GlobalKey();
 
-  const OutfitResultScreen({super.key, required this.outfit});
+  OutfitResultScreen({super.key, required this.outfit});
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +57,44 @@ class OutfitResultScreen extends StatelessWidget {
                         itemOf(piece.clothingItemId)?.name ??
                         piece.clothingItemId,
                   )
-                  .join('، ');
-              final message = 'إطلالتي اليوم: $pieceNames';
+                  .join(', ');
+              final message = 'My outfit: $pieceNames';
 
               try {
+                XFile? file;
+                try {
+                  final boundary = _outfitPiecesKey.currentContext!
+                      .findRenderObject()! as RenderRepaintBoundary;
+                  final image = await boundary.toImage(pixelRatio: 3.0);
+                  try {
+                    final byteData = await image.toByteData(
+                      format: ui.ImageByteFormat.png,
+                    );
+                    if (byteData == null) {
+                      throw StateError('Unable to encode outfit image.');
+                    }
+                    final bytes = byteData.buffer.asUint8List(
+                      byteData.offsetInBytes,
+                      byteData.lengthInBytes,
+                    );
+                    file = XFile.fromData(
+                      bytes,
+                      mimeType: 'image/png',
+                      name: 'outfit.png',
+                    );
+                  } finally {
+                    image.dispose();
+                  }
+                } catch (_) {
+                  file = null;
+                }
+
                 await SharePlus.instance.share(
-                  ShareParams(text: message, subject: 'إطلالتي'),
+                  ShareParams(
+                    text: message,
+                    subject: 'My outfit',
+                    files: file == null ? null : [file],
+                  ),
                 );
               } catch (_) {
                 if (context.mounted) {
@@ -76,28 +112,38 @@ class OutfitResultScreen extends StatelessWidget {
         children: [
           Text('${outfit.occasion} · ${outfit.style} · ${outfit.weather}'),
           const SizedBox(height: 16),
-          for (final p in outfit.pieces)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Row(
-                children: [
-                  imageOf(itemOf(p.clothingItemId)),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+          RepaintBoundary(
+            key: _outfitPiecesKey,
+            child: Column(
+              children: [
+                for (final p in outfit.pieces)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Row(
                       children: [
-                        Text(
-                          itemOf(p.clothingItemId)?.name ?? p.clothingItemId,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        imageOf(itemOf(p.clothingItemId)),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                itemOf(p.clothingItemId)?.name ??
+                                    p.clothingItemId,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              Text(p.role),
+                            ],
+                          ),
                         ),
-                        Text(p.role),
                       ],
                     ),
                   ),
-                ],
-              ),
+              ],
             ),
+          ),
           const SizedBox(height: 16),
           ElevatedButton(
             onPressed: () {
