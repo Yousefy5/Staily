@@ -4,7 +4,7 @@ import 'package:staily_app/data/models/packing_item.dart';
 import 'package:staily_app/data/models/profile.dart';
 import 'package:staily_app/data/models/trip.dart';
 
-// SqliteAppRepository is the implementation the app runs with.
+// Will be replaced by Yassa's repository
 abstract class AppRepository {
   List<ClothingItem> getClothingItems();
   List<Outfit> getOutfits({
@@ -16,11 +16,9 @@ abstract class AppRepository {
   List<ClothingItem> getFavoriteItems();
   List<PackingItem> generatePackingList(Trip trip);
   Profile getProfile();
-  Future<void> toggleFavoriteItem(String id);
-  Future<void> saveOutfit(String id);
-  Future<void> addClothingItem(ClothingItem item);
-  Future<void> updateClothingItem(ClothingItem item);
-  Future<void> deleteClothingItem(String id);
+  void toggleFavoriteItem(String id);
+  void saveOutfit(String id);
+  void addClothingItem(ClothingItem item);
 }
 
 class EmptyAppRepository implements AppRepository {
@@ -57,17 +55,11 @@ class EmptyAppRepository implements AppRepository {
       );
 
   @override
-  Future<void> toggleFavoriteItem(String id) async {}
+  void toggleFavoriteItem(String id) {}
 
   @override
-  Future<void> saveOutfit(String id) async {}
+  void saveOutfit(String id) {}
 
   @override
-  Future<void> addClothingItem(ClothingItem item) async {}
-
-  @override
-  Future<void> updateClothingItem(ClothingItem item) async {}
-
-  @override
-  Future<void> deleteClothingItem(String id) async {}
+  void addClothingItem(ClothingItem item) {}
 }

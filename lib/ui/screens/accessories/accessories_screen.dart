@@ -5,30 +5,14 @@ import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
-import 'package:staily_app/ui/widgets/item_image.dart';
 
 const _accessoryTypes = {
-  'accessory',
-  'accessories',
-  'belt',
-  'watch',
-  'sunglasses',
-  'scarf',
-  'hat',
-  'bag',
-  'jewelry',
+  'accessory', 'accessories', 'belt', 'watch', 'sunglasses', 'scarf',
+  'hat', 'bag', 'jewelry',
 };
 const _neutralColors = {
-  'black',
-  'white',
-  'gray',
-  'grey',
-  'beige',
-  'brown',
-  'navy',
-  'tan',
-  'silver',
-  'gold',
+  'black', 'white', 'gray', 'grey', 'beige', 'brown', 'navy', 'tan',
+  'silver', 'gold',
 };
 
 class AccessoriesScreen extends StatelessWidget {
@@ -96,10 +80,14 @@ class AccessoriesScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           child: SizedBox(
                             width: double.infinity,
-                            child: ItemImage(
+                            child: Image.asset(
                               a.imagePath,
-                              fallback: const Center(
-                                child: Icon(Icons.watch, size: 40),
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Container(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .surfaceContainerHighest,
+                                child: const Icon(Icons.watch, size: 40),
                               ),
                             ),
                           ),

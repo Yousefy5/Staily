@@ -5,8 +5,6 @@ import 'package:staily_app/data/repositories/app_repository.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
-import 'package:staily_app/logic/services/error_handler.dart';
-import 'package:staily_app/ui/widgets/item_image.dart';
 
 class OutfitResultScreen extends StatelessWidget {
   final Outfit outfit;
@@ -32,9 +30,10 @@ class OutfitResultScreen extends StatelessWidget {
           height: 72,
           child: item == null
               ? const Center(child: fallback)
-              : ItemImage(
+              : Image.asset(
                   item.imagePath,
-                  fallback: const Center(child: fallback),
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const Center(child: fallback),
                 ),
         ),
       );
@@ -71,22 +70,11 @@ class OutfitResultScreen extends StatelessWidget {
             ),
           const SizedBox(height: 16),
           ElevatedButton(
-            onPressed: () async {
-              final messenger = ScaffoldMessenger.of(context);
-              final provider = context.read<OutfitProvider>();
-              var failed = false;
-              await runSafely(
-                () => provider.saveOutfit(outfit.id),
-                onError: (message) {
-                  failed = true;
-                  messenger.showSnackBar(SnackBar(content: Text(message)));
-                },
+            onPressed: () {
+              context.read<OutfitProvider>().saveOutfit(outfit.id);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Outfit saved')),
               );
-              if (!failed) {
-                messenger.showSnackBar(
-                  const SnackBar(content: Text('Outfit saved')),
-                );
-              }
             },
             child: const Text('Save outfit'),
           ),

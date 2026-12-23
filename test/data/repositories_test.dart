@@ -79,8 +79,6 @@ void main() {
   });
 
   test('outfit: pieces are replaced on edit and removed on delete', () async {
-    // A piece must point to a clothing item that exists.
-    await ClothingRepository(db).add(item('Tee'));
     final repo = OutfitRepository(db);
     await repo.add(outfit('top'));
     await repo.update(outfit('outer'));
@@ -103,11 +101,6 @@ void main() {
   });
 
   test('saved look: add, edit, delete', () async {
-    // A saved look must point to an outfit that exists.
-    await ClothingRepository(db).add(item('Tee'));
-    final outfits = OutfitRepository(db);
-    await outfits.add(outfit('top'));
-    await outfits.add(Outfit.fromMap({...outfit('top').toMap(), 'id': 'o2'}));
     final repo = SavedLookRepository(db);
     SavedLook look(String outfitId) => SavedLook(
         id: 's1',

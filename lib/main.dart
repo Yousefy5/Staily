@@ -1,29 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:staily_app/data/database/app_database.dart';
-import 'package:staily_app/data/repositories/sqlite_app_repository.dart';
+import 'package:staily_app/data/repositories/mock_app_repository.dart';
 import 'package:staily_app/data/repositories/app_repository.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
 import 'package:staily_app/logic/providers/packing_provider.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
-import 'package:staily_app/logic/services/error_handler.dart';
-import 'package:staily_app/logic/services/image_storage.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_theme.dart';
-import 'package:staily_app/ui/widgets/state_view.dart';
 
 class StailyRoot extends StatefulWidget {
   final AppRepository? repository;
   final SharedPreferences prefs;
-  final ImageStorage? imageStorage;
 
   const StailyRoot({
     super.key,
     this.repository,
-    this.imageStorage,
     required this.prefs,
   });
 
@@ -46,7 +40,6 @@ class _StailyRootState extends State<StailyRoot> {
       providers: [
         // Repository providers first: everything below depends on these.
         Provider<AppRepository>.value(value: _repository),
-        Provider<ImageStorage?>.value(value: widget.imageStorage),
 
         // Then the ChangeNotifier providers that read from them.
         ChangeNotifierProvider<ThemeProvider>(
@@ -87,58 +80,8 @@ class StailyAppWrapper extends StatelessWidget {
   }
 }
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const StailyBootstrap());
-}
-
-/// Shows a loading indicator while the saved data is opened, and a retry
-/// button if that fails.
-class StailyBootstrap extends StatefulWidget {
-  const StailyBootstrap({super.key});
-
-  @override
-  State<StailyBootstrap> createState() => _StailyBootstrapState();
-}
-
-class _StailyBootstrapState extends State<StailyBootstrap> {
-  late Future<Widget> _app = _load();
-
-  Future<Widget> _load() async {
-    final prefs = await SharedPreferences.getInstance();
-    final database = await AppDatabase.open();
-    return StailyRoot(
-      prefs: prefs,
-      repository: await SqliteAppRepository.load(database),
-      imageStorage: await ImageStorage.create(),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<Widget>(
-      future: _app,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done &&
-            snapshot.hasData) {
-          return snapshot.data!;
-        }
-        final failed = snapshot.connectionState == ConnectionState.done;
-        return MaterialApp(
-          theme: AppTheme.light,
-          debugShowCheckedModeBanner: false,
-          home: Scaffold(
-            body: StateView(
-              status: failed ? ViewStatus.error : ViewStatus.loading,
-              errorMessage: failed ? friendlyMessage(snapshot.error!) : '',
-              onRetry: () => setState(() {
-                _app = _load();
-              }),
-              child: const SizedBox.shrink(),
-            ),
-          ),
-        );
-      },
-    );
-  }
+  final prefs = await SharedPreferences.getInstance();
+  runApp(StailyRoot(repository: MockAppRepository(), prefs: prefs));
 }
