@@ -14,8 +14,8 @@ class OutfitProvider extends ChangeNotifier {
 
   Outfit? get currentOutfit => _currentOutfit;
 
-  void saveOutfit(String id) {
-    _repository.saveOutfit(id);
+  Future<void> saveOutfit(String id) async {
+    await _repository.saveOutfit(id);
     notifyListeners();
   }
 

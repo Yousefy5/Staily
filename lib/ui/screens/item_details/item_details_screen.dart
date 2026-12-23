@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/ui/widgets/item_actions.dart';
+import 'package:staily_app/ui/widgets/item_image.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
@@ -13,10 +18,17 @@ class ItemDetailsScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: const TextStyle(color: AppColors.mutedIcon)),
-          Text(value, style: const TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
         ],
       ),
     );
@@ -24,8 +36,40 @@ class ItemDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The stored version, so edits show up as soon as they are saved.
+    final item = context.watch<ClosetProvider>().itemById(this.item.id);
+    if (item == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Item Details')),
+        body: const Center(child: Text('This item is no longer available.')),
+      );
+    }
     return Scaffold(
-      appBar: AppBar(title: const Text('Item Details')),
+      appBar: AppBar(
+        title: const Text('Item Details'),
+        actions: [
+          IconButton(
+            tooltip: 'Edit item',
+            icon: const Icon(Icons.edit_outlined),
+            onPressed: () => Navigator.pushNamed(
+              context,
+              AppRoutes.addItem,
+              arguments: item,
+            ),
+          ),
+          IconButton(
+            tooltip: 'Delete item',
+            icon: const Icon(Icons.delete_outline),
+            onPressed: () async {
+              final navigator = Navigator.of(context);
+              final route = ModalRoute.of(context)!;
+              if (await confirmAndDeleteItem(context, item) && route.isActive) {
+                navigator.removeRoute(route);
+              }
+            },
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -33,10 +77,9 @@ class ItemDetailsScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             child: AspectRatio(
               aspectRatio: 1,
-              child: Image.asset(
+              child: ItemImage(
                 item.imagePath,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
+                fallback: Container(
                   color: AppColors.imagePlaceholder,
                   child: const Icon(Icons.checkroom, size: 64),
                 ),
@@ -55,7 +98,8 @@ class ItemDetailsScreen extends StatelessWidget {
               ),
               Icon(
                 item.isFavorite ? Icons.favorite : Icons.favorite_border,
-                color: item.isFavorite ? AppColors.favorite : AppColors.mutedIcon,
+                color:
+                    item.isFavorite ? AppColors.favorite : AppColors.mutedIcon,
               ),
             ],
           ),

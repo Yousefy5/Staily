@@ -1,9 +1,9 @@
 # data/database
 
-TODO (owned by the teammate building the sqflite database): tables, keys,
-migrations and seeding go here (e.g. `app_database.dart`, DAO classes).
+`app_database.dart` creates, upgrades and seeds the sqflite database.
+`seed_data.dart` holds the starting clothing items and outfits.
 
-Nothing here yet — `data/repositories/mock_app_repository.dart` is the
-temporary stand-in. Once a real `sqflite`-backed implementation of
-`AppRepository` (see `data/repositories/app_repository.dart`) lands, wire it
-into `main.dart` in place of `MockAppRepository`.
+- To change the schema, add a new entry to the migrations list. Never edit a
+  released one.
+- `user_id` is `''` (guest) until sign-in is connected, so it has no foreign key.
+- Screens go through `AppRepository`; `SqliteAppRepository` is what the app runs.

@@ -5,16 +5,16 @@ import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/widgets/item_image.dart';
 
 class StyleItemScreen extends StatelessWidget {
   final ClothingItem item;
 
   const StyleItemScreen({super.key, required this.item});
 
-  Widget _image(String path) => Image.asset(
+  Widget _image(String path) => ItemImage(
         path,
-        fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => Container(
+        fallback: Container(
           color: AppColors.imagePlaceholder,
           child: const Icon(Icons.checkroom, size: 40),
         ),
@@ -22,12 +22,31 @@ class StyleItemScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final all = context.watch<ClosetProvider>().items;
-    final matches = all
-        .where((o) =>
-            o.id != item.id &&
-            (item.fitsWith.contains(o.id) || o.fitsWith.contains(item.id)))
+    final closet = context.watch<ClosetProvider>();
+    final item = closet.itemById(this.item.id);
+    if (item == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Style this item')),
+        body: const Center(child: Text('This item is no longer available.')),
+      );
+    }
+    final others = closet.items.where((o) => o.id != item.id);
+    var matches = others
+        .where(
+            (o) => item.fitsWith.contains(o.id) || o.fitsWith.contains(item.id))
         .toList();
+    // Items added by the user have no recorded matches yet, so suggest
+    // other kinds of clothing that suit the same season.
+    final suggested = matches.isEmpty;
+    if (suggested) {
+      matches = others
+          .where((o) =>
+              o.type != item.type &&
+              (o.season == item.season ||
+                  o.season == 'all' ||
+                  item.season == 'all'))
+          .toList();
+    }
 
     return Scaffold(
       appBar: AppBar(title: const Text('Style this item')),
@@ -47,9 +66,9 @@ class StyleItemScreen extends StatelessWidget {
             style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
-          const Text(
-            'Goes well with',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          Text(
+            suggested ? 'Other pieces for this season' : 'Goes well with',
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 12),
           if (matches.isEmpty)
@@ -62,8 +81,8 @@ class StyleItemScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: matches.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 220,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
               ),

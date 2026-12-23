@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/ui/theme/app_radius.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
+import 'package:staily_app/ui/widgets/item_image.dart';
 import 'package:staily_app/ui/widgets/outfit_helpers.dart';
 
 /// One beige tile: the item's image, or an outline icon if no image exists.
@@ -40,11 +41,7 @@ class OutfitPieceTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppRadius.r12),
             child: ColoredBox(
               color: colors.surfaceContainerHighest,
-              child: Image.asset(
-                item.imagePath,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => fallback,
-              ),
+              child: ItemImage(item.imagePath, fallback: fallback),
             ),
           ),
         ),

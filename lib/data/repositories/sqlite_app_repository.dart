@@ -1,0 +1,98 @@
+import 'package:sqflite/sqflite.dart';
+import 'package:staily_app/data/database/seed_data.dart';
+import 'package:staily_app/data/models/clothing_item.dart';
+import 'package:staily_app/data/models/outfit.dart';
+import 'package:staily_app/data/models/packing_item.dart';
+import 'package:staily_app/data/models/profile.dart';
+import 'package:staily_app/data/models/trip.dart';
+import 'package:staily_app/data/repositories/app_repository.dart';
+import 'package:staily_app/data/repositories/clothing_repository.dart';
+import 'package:staily_app/data/repositories/outfit_repository.dart';
+
+/// The database behind [AppRepository]. Screens read synchronously, so this
+/// keeps a copy in memory and refreshes it after every write.
+class SqliteAppRepository implements AppRepository {
+  /// Rows of the guest user, until sign-in is connected.
+  static const _userId = '';
+
+  final ClothingRepository _clothing;
+  final OutfitRepository _outfitStore;
+  List<ClothingItem> _items = [];
+  List<Outfit> _outfits = [];
+
+  SqliteAppRepository._(Database db)
+      : _clothing = ClothingRepository(db),
+        _outfitStore = OutfitRepository(db);
+
+  static Future<SqliteAppRepository> load(Database db) async {
+    final repository = SqliteAppRepository._(db);
+    await repository._reload();
+    return repository;
+  }
+
+  Future<void> _reload() async {
+    _items = await _clothing.getAll(_userId);
+    _outfits = await _outfitStore.getAll(_userId);
+  }
+
+  @override
+  List<ClothingItem> getClothingItems() => List.unmodifiable(_items);
+
+  @override
+  List<ClothingItem> getFavoriteItems() =>
+      _items.where((i) => i.isFavorite).toList();
+
+  @override
+  Future<void> addClothingItem(ClothingItem item) async {
+    await _clothing.add(item);
+    await _reload();
+  }
+
+  @override
+  Future<void> updateClothingItem(ClothingItem item) async {
+    await _clothing.update(item);
+    await _reload();
+  }
+
+  /// Foreign keys also remove the item from any outfit that used it.
+  @override
+  Future<void> deleteClothingItem(String id) async {
+    await _clothing.delete(id);
+    await _reload();
+  }
+
+  @override
+  Future<void> toggleFavoriteItem(String id) async {
+    final item = await _clothing.getById(id);
+    if (item == null) return;
+    item.isFavorite = !item.isFavorite;
+    await updateClothingItem(item);
+  }
+
+  @override
+  List<Outfit> getOutfits({String? occasion, String? weather, String? style}) =>
+      _outfits
+          .where((o) =>
+              (occasion == null || o.occasion == occasion) &&
+              (style == null || o.style == style) &&
+              (weather == null || o.weather.contains(weather)))
+          .toList();
+
+  @override
+  List<Outfit> getSavedOutfits() => _outfits.where((o) => o.isSaved).toList();
+
+  @override
+  Future<void> saveOutfit(String id) async {
+    final outfit = await _outfitStore.getById(id);
+    if (outfit == null) return;
+    outfit.isSaved = true;
+    await _outfitStore.update(outfit);
+    await _reload();
+  }
+
+  @override
+  List<PackingItem> generatePackingList(Trip trip) => buildPackingList(trip);
+
+  @override
+  Profile getProfile() => demoProfile;
+}
