@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'data/mock_app_repository.dart';
-import 'data/app_repository.dart';
-import 'providers/closet_provider.dart';
-import 'providers/outfit_provider.dart';
-import 'providers/packing_provider.dart';
-import 'providers/profile_provider.dart';
-import 'providers/theme_provider.dart';
-import 'routes/app_routes.dart';
-import 'theme/app_theme.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:staily_app/data/repositories/mock_app_repository.dart';
+import 'package:staily_app/data/repositories/app_repository.dart';
+import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/logic/providers/outfit_provider.dart';
+import 'package:staily_app/logic/providers/packing_provider.dart';
+import 'package:staily_app/logic/providers/profile_provider.dart';
+import 'package:staily_app/logic/providers/theme_provider.dart';
+import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_theme.dart';
 
 class StailyRoot extends StatefulWidget {
   final AppRepository? repository;
+  final SharedPreferences prefs;
 
   const StailyRoot({
     super.key,
     this.repository,
+    required this.prefs,
   });
 
   @override
@@ -35,9 +38,12 @@ class _StailyRootState extends State<StailyRoot> {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        // Repository providers first: everything below depends on these.
         Provider<AppRepository>.value(value: _repository),
+
+        // Then the ChangeNotifier providers that read from them.
         ChangeNotifierProvider<ThemeProvider>(
-          create: (_) => ThemeProvider(),
+          create: (_) => ThemeProvider(widget.prefs),
         ),
         ChangeNotifierProvider<ClosetProvider>(
           create: (_) => ClosetProvider(repository: _repository),
@@ -52,6 +58,7 @@ class _StailyRootState extends State<StailyRoot> {
           create: (_) => ProfileProvider(repository: _repository),
         ),
       ],
+      // Then MaterialApp, which reads ThemeProvider for themeMode.
       child: const StailyAppWrapper(),
     );
   }
@@ -73,7 +80,8 @@ class StailyAppWrapper extends StatelessWidget {
   }
 }
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(StailyRoot(repository: MockAppRepository()));
+  final prefs = await SharedPreferences.getInstance();
+  runApp(StailyRoot(repository: MockAppRepository(), prefs: prefs));
 }
