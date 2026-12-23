@@ -201,23 +201,27 @@ class _CategorySection extends StatelessWidget {
             borderRadius: AppRadius.card,
             border: Border.all(color: colors.outlineVariant),
           ),
-          child: Column(
-            children: [
-              for (final item in items)
-                CheckboxListTile(
-                  value: item.isChecked,
-                  onChanged: (value) => onToggle(item, value),
-                  controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(
-                    item.name,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      decoration:
-                          item.isChecked ? TextDecoration.lineThrough : null,
-                      color: item.isChecked ? colors.onSurfaceVariant : null,
+          // Gives the tiles their own surface to paint ripples on.
+          child: Material(
+            type: MaterialType.transparency,
+            child: Column(
+              children: [
+                for (final item in items)
+                  CheckboxListTile(
+                    value: item.isChecked,
+                    onChanged: (value) => onToggle(item, value),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    title: Text(
+                      item.name,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        decoration:
+                            item.isChecked ? TextDecoration.lineThrough : null,
+                        color: item.isChecked ? colors.onSurfaceVariant : null,
+                      ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
       ],

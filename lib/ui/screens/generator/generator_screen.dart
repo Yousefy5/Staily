@@ -90,7 +90,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                         title: const Text('24°C · Sunny'),
                         subtitle: const Text('Summer pieces only'),
                         value: _useWeather,
-                        activeColor: cs.primary,
+                        activeThumbColor: cs.primary,
                         onChanged: (v) => setState(() => _useWeather = v),
                       ),
                     ),
@@ -103,7 +103,7 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                       child: SwitchListTile(
                         title: const Text('Add accessories'),
                         value: _accessories,
-                        activeColor: cs.primary,
+                        activeThumbColor: cs.primary,
                         onChanged: (v) => setState(() => _accessories = v),
                       ),
                     ),

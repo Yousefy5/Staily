@@ -152,10 +152,9 @@ class _ThemeSwitch extends StatelessWidget {
 
 class _Tile extends StatelessWidget {
   final String title;
-  final String? trailingText;
   final VoidCallback onTap;
 
-  const _Tile({required this.title, this.trailingText, required this.onTap});
+  const _Tile({required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -184,12 +183,6 @@ class _Tile extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: c.text)),
                 ),
-                if (trailingText != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: Text(trailingText!,
-                        style: TextStyle(fontSize: 14, color: c.subText)),
-                  ),
                 Icon(Icons.chevron_right, color: c.text),
               ],
             ),

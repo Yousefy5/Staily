@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/widgets/category_chart.dart';
+import 'package:staily_app/ui/widgets/state_view.dart';
 
 class AnalyticsScreen extends StatelessWidget {
   const AnalyticsScreen({super.key});
@@ -73,9 +75,11 @@ class AnalyticsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Analytics')),
-      body: items.isEmpty
-          ? const Center(child: Text('Your closet is empty'))
-          : SingleChildScrollView(
+      body: StateView(
+        status: items.isEmpty ? ViewStatus.empty : ViewStatus.content,
+        emptyTitle: 'Your closet is empty',
+        emptyMessage: 'Add some items to see your wardrobe numbers.',
+        child: SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -85,9 +89,13 @@ class AnalyticsScreen extends StatelessWidget {
                     _statCard('Favorites', '$favorites'),
                   ]),
                   const SizedBox(height: 16),
-                  _barSection('By type', _countBy(items, (i) => i.type), items.length),
+                  const Text('Items per category',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  CategoryChart(counts: _countBy(items, (i) => i.type)),
+                  const SizedBox(height: 16),
                   _barSection('By season', _countBy(items, (i) => i.season), items.length),
-                  _barSection('By color', _countBy(items, (i) => i.color), items.length),
+                  _barSection('By color', _countBy(items, (i) => i.color.trim().toLowerCase()), items.length),
                   const Text('Most worn',
                       style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 8),
@@ -102,6 +110,7 @@ class AnalyticsScreen extends StatelessWidget {
                 ],
               ),
             ),
+      ),
     );
   }
 }
