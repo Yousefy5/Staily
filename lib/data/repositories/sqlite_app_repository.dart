@@ -91,6 +91,15 @@ class SqliteAppRepository implements AppRepository {
   }
 
   @override
+  Future<void> removeSavedOutfit(String id) async {
+    final outfit = await _outfitStore.getById(id);
+    if (outfit == null) return;
+    outfit.isSaved = false;
+    await _outfitStore.update(outfit);
+    await _reload();
+  }
+
+  @override
   List<PackingItem> generatePackingList(Trip trip) => buildPackingList(trip);
 
   @override
