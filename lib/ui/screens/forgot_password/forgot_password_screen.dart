@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'package:staily_app/logic/providers/auth_provider.dart';
+import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
+import 'package:staily_app/ui/widgets/auth_error.dart';
 import 'package:staily_app/ui/widgets/staily_button.dart';
 import 'package:staily_app/ui/widgets/staily_input.dart';
 
@@ -15,10 +19,16 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmController = TextEditingController();
+  bool _loading = false;
+  String? _error;
 
   @override
   void dispose() {
     _emailController.dispose();
+    _passwordController.dispose();
+    _confirmController.dispose();
     super.dispose();
   }
 
@@ -30,14 +40,41 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     return null;
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+  String? _validatePassword(String? value) {
+    if (value == null || value.isEmpty) return 'Please enter a new password';
+    if (value.length < 6) return 'Password must be at least 6 characters';
+    return null;
+  }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Reset link sent to ${_emailController.text.trim()}'),
-      ),
-    );
+  String? _validateConfirm(String? value) {
+    if (value == null || value.isEmpty) return 'Please confirm your password';
+    if (value != _passwordController.text) return 'Passwords do not match';
+    return null;
+  }
+
+  Future<void> _submit() async {
+    if (_loading || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final auth = context.read<AuthProvider>();
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await auth.resetPassword(_emailController.text, _passwordController.text);
+      if (!mounted) return;
+      messenger.showSnackBar(const SnackBar(
+        content: Text('Password updated. Log in with your new password.'),
+      ));
+      navigator.pushReplacementNamed(AppRoutes.login);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = friendlyMessage(error);
+      });
+    }
   }
 
   @override
@@ -83,7 +120,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: AppSpacing.s8),
                       Text(
-                        "Enter your email and we'll send you a link to reset it.",
+                        "Enter your email and choose a new password.",
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: colors.onSurfaceVariant,
@@ -91,15 +128,34 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: AppSpacing.s24),
                       AppInput(
+                        key: const ValueKey('forgot-email'),
                         label: 'Email',
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
                         validator: _validateEmail,
                       ),
                       const SizedBox(height: AppSpacing.s12),
+                      AppInput(
+                        key: const ValueKey('forgot-password'),
+                        label: 'New password',
+                        controller: _passwordController,
+                        obscureText: true,
+                        validator: _validatePassword,
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                      AppInput(
+                        key: const ValueKey('forgot-confirm'),
+                        label: 'Confirm new password',
+                        controller: _confirmController,
+                        obscureText: true,
+                        validator: _validateConfirm,
+                      ),
+                      const SizedBox(height: AppSpacing.s12),
+                      AuthError(_error),
                       PrimaryButton(
-                        label: 'Send reset link',
+                        label: 'Reset password',
                         onPressed: _submit,
+                        isLoading: _loading,
                       ),
                       const SizedBox(height: AppSpacing.s16),
                     ],
