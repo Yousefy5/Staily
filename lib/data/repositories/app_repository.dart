@@ -18,6 +18,7 @@ abstract class AppRepository {
   Profile getProfile();
   void toggleFavoriteItem(String id);
   void saveOutfit(String id);
+  void removeSavedOutfit(String id);
   void addClothingItem(ClothingItem item);
 }
 
@@ -59,6 +60,9 @@ class EmptyAppRepository implements AppRepository {
 
   @override
   void saveOutfit(String id) {}
+
+  @override
+  void removeSavedOutfit(String id) {}
 
   @override
   void addClothingItem(ClothingItem item) {}
