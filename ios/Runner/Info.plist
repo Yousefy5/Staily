@@ -66,9 +66,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of a clothing item to add it to your closet.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose a photo of a clothing item to add it to your closet.</string>
 </dict>
 </plist>

@@ -68,12 +68,7 @@ abstract class AppRoutes {
           settings,
         );
       case AppRoutes.addItem:
-        // With an item as argument the screen edits it, otherwise it adds one.
-        final item = settings.arguments;
-        return _build(
-          AddItemScreen(item: item is ClothingItem ? item : null),
-          settings,
-        );
+        return _build(const AddItemScreen(), settings);
       case AppRoutes.itemDetails:
         if (settings.arguments is! ClothingItem) {
           return _fallback(settings);
