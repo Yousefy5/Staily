@@ -72,6 +72,11 @@ class MockAppRepository implements AppRepository {
   }
 
   @override
+  Future<void> removeSavedOutfit(String id) async {
+    _savedOutfitIds.remove(id);
+  }
+
+  @override
   Future<void> addClothingItem(ClothingItem item) async {
     _items.add(item);
   }
