@@ -5,6 +5,7 @@ import 'package:staily_app/data/repositories/app_repository.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 class OutfitResultScreen extends StatelessWidget {
   final Outfit outfit;
@@ -30,7 +31,7 @@ class OutfitResultScreen extends StatelessWidget {
           height: 72,
           child: item == null
               ? const Center(child: fallback)
-              : Image.asset(
+              : ClothingImage(
                   item.imagePath,
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => const Center(child: fallback),

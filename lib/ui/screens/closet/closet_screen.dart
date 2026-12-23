@@ -5,6 +5,7 @@ import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 class ClosetScreen extends StatefulWidget {
   const ClosetScreen({super.key});
@@ -14,7 +15,7 @@ class ClosetScreen extends StatefulWidget {
 }
 
 class _ClosetScreenState extends State<ClosetScreen> {
-  static const _types = ['all', 'top', 'bottom', 'shoes', 'accessory', 'outer'];
+  static const _types = ['all', 'top', 'bottom', 'shoes', 'accessory', 'outer', 'dress'];
   String _filter = 'all';
 
   @override
@@ -94,7 +95,7 @@ class _ItemTile extends StatelessWidget {
                   Positioned.fill(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
+                      child: ClothingImage(
                         item.imagePath,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => Container(

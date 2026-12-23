@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/ui/theme/app_radius.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 class ItemCard extends StatelessWidget {
   final ClothingItem item;
@@ -32,7 +33,7 @@ class ItemCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 1,
-              child: Image.asset(
+              child: ClothingImage(
                 item.imagePath,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => ColoredBox(

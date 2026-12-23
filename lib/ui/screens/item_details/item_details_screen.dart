@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 class ItemDetailsScreen extends StatelessWidget {
   final ClothingItem item;
@@ -33,7 +34,7 @@ class ItemDetailsScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             child: AspectRatio(
               aspectRatio: 1,
-              child: Image.asset(
+              child: ClothingImage(
                 item.imagePath,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) => Container(

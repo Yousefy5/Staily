@@ -5,13 +5,14 @@ import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 class StyleItemScreen extends StatelessWidget {
   final ClothingItem item;
 
   const StyleItemScreen({super.key, required this.item});
 
-  Widget _image(String path) => Image.asset(
+  Widget _image(String path) => ClothingImage(
         path,
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Container(

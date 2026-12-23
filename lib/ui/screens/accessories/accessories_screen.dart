@@ -5,6 +5,7 @@ import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/widgets/clothing_image.dart';
 
 const _accessoryTypes = {
   'accessory', 'accessories', 'belt', 'watch', 'sunglasses', 'scarf',
@@ -80,7 +81,7 @@ class AccessoriesScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           child: SizedBox(
                             width: double.infinity,
-                            child: Image.asset(
+                            child: ClothingImage(
                               a.imagePath,
                               fit: BoxFit.cover,
                               errorBuilder: (_, __, ___) => Container(
