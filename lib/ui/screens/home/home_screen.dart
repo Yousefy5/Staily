@@ -71,15 +71,26 @@ class _HomeScreenState extends State<HomeScreen> {
                 weather: OutfitHelpers.shortWeather(outfit?.weather ?? ''),
               ),
               const SizedBox(height: AppSpacing.s20),
-              _OutfitCard(
-                outfit: outfit,
-                pieces: pieces,
-                isSaved: outfit != null &&
-                    (outfit.isSaved || savedIds.contains(outfit.id)),
-                onGenerate: () => _generate(),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                child: _OutfitCard(
+                  key: ValueKey(outfit?.id),
+                  outfit: outfit,
+                  pieces: pieces,
+                  isSaved: outfit != null &&
+                      (outfit.isSaved || savedIds.contains(outfit.id)),
+                  onGenerate: () => _generate(),
+                ),
               ),
               const SizedBox(height: AppSpacing.s16),
+              _Counts(items: closet.length, saved: savedIds.length),
+              const SizedBox(height: AppSpacing.s16),
               const _QuickActions(),
+              if (closet.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.s20),
+                // New items are added at the end of the list.
+                _RecentItems(items: closet.reversed.take(3).toList()),
+              ],
             ],
           ),
         ),
@@ -153,6 +164,7 @@ class _OutfitCard extends StatelessWidget {
   final VoidCallback onGenerate;
 
   const _OutfitCard({
+    super.key,
     required this.outfit,
     required this.pieces,
     required this.isSaved,
@@ -262,11 +274,11 @@ class _QuickActions extends StatelessWidget {
     return GridView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.s12,
         crossAxisSpacing: AppSpacing.s12,
-        mainAxisExtent: 56,
+        mainAxisExtent: MediaQuery.textScalerOf(context).scale(56),
       ),
       children: const [
         _QuickAction(
@@ -327,6 +339,55 @@ class _QuickAction extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Counts extends StatelessWidget {
+  final int items;
+  final int saved;
+
+  const _Counts({required this.items, required this.saved});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    Widget count(int value, String label) => Expanded(
+          child: StailyCard(
+            child: Column(
+              children: [
+                Text('$value', style: theme.textTheme.headlineSmall),
+                Text(label, style: theme.textTheme.labelMedium),
+              ],
+            ),
+          ),
+        );
+
+    return Row(
+      children: [
+        count(items, 'Items'),
+        const SizedBox(width: AppSpacing.s12),
+        count(saved, 'Saved outfits'),
+      ],
+    );
+  }
+}
+
+class _RecentItems extends StatelessWidget {
+  final List<ClothingItem> items;
+
+  const _RecentItems({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Recent items', style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: AppSpacing.s8),
+        OutfitPiecesRow(items: items, showLabels: true),
+      ],
     );
   }
 }

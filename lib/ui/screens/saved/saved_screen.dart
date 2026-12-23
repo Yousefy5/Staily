@@ -63,9 +63,12 @@ class _SavedScreenState extends State<SavedScreen> {
             ),
             const SizedBox(height: AppSpacing.s12),
             Expanded(
-              child: _tab == _outfitsTab
-                  ? const _SavedOutfits()
-                  : const _SavedPieces(),
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                child: _tab == _outfitsTab
+                    ? const _SavedOutfits()
+                    : const _SavedPieces(),
+              ),
             ),
           ],
         ),
@@ -163,10 +166,12 @@ class _SavedOutfitCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                outfit.isFavorite ? Icons.favorite : Icons.favorite_border,
-                size: 20,
-                color: colors.primary,
+              IconButton(
+                tooltip: 'Remove from saved',
+                onPressed: () => context
+                    .read<OutfitProvider>()
+                    .removeSavedOutfit(outfit.id),
+                icon: Icon(Icons.bookmark, color: colors.primary),
               ),
             ],
           ),
@@ -202,7 +207,8 @@ class _SavedPieces extends StatelessWidget {
             mainAxisSpacing: gap,
             crossAxisSpacing: gap,
             // Square image + text/heart row.
-            mainAxisExtent: cardWidth + 120,
+            mainAxisExtent:
+                cardWidth + MediaQuery.textScalerOf(context).scale(120),
           ),
           itemCount: items.length,
           itemBuilder: (context, index) {

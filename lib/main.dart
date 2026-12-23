@@ -8,6 +8,7 @@ import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
 import 'package:staily_app/logic/providers/packing_provider.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
+import 'package:staily_app/logic/providers/settings_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
 import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/logic/services/image_storage.dart';
@@ -51,6 +52,9 @@ class _StailyRootState extends State<StailyRoot> {
         // Then the ChangeNotifier providers that read from them.
         ChangeNotifierProvider<ThemeProvider>(
           create: (_) => ThemeProvider(widget.prefs),
+        ),
+        ChangeNotifierProvider<SettingsProvider>(
+          create: (_) => SettingsProvider(widget.prefs),
         ),
         ChangeNotifierProvider<ClosetProvider>(
           create: (_) => ClosetProvider(repository: _repository),
