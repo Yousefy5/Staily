@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:staily_app/logic/providers/profile_provider.dart';
+import 'package:staily_app/logic/providers/settings_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_radius.dart';
@@ -27,6 +28,8 @@ class SettingsScreen extends StatelessWidget {
     final colors = theme.colorScheme;
     final profile = context.watch<ProfileProvider>().profile;
     final isDark = context.watch<ThemeProvider>().themeMode == ThemeMode.dark;
+    final notifications =
+        context.watch<SettingsProvider>().notificationsEnabled;
     // Back arrow only when opened as its own page (/settings), not as a tab.
     final isStandalone =
         ModalRoute.of(context)?.settings.name == AppRoutes.settings;
@@ -92,8 +95,7 @@ class SettingsScreen extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       child: Column(
                         children: [
-                          // No language / edit-profile screen exists in the
-                          // routes yet, so these two rows have no action.
+                          // No language screen exists yet, so this row has no action.
                           StailyRow(
                             title: 'Language',
                             trailing: Row(
@@ -111,9 +113,20 @@ class SettingsScreen extends StatelessWidget {
                             ),
                           ),
                           const _RowDivider(),
-                          const StailyRow(
+                          StailyRow(
                             title: 'Edit profile',
-                            trailing: _Chevron(),
+                            trailing: const _Chevron(),
+                            onTap: () => _open(context, AppRoutes.profile),
+                          ),
+                          const _RowDivider(),
+                          StailyRow(
+                            title: 'Notifications',
+                            trailing: Switch(
+                              value: notifications,
+                              onChanged: context
+                                  .read<SettingsProvider>()
+                                  .setNotificationsEnabled,
+                            ),
                           ),
                           const _RowDivider(),
                           StailyRow(

@@ -19,6 +19,11 @@ class OutfitProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  void removeSavedOutfit(String id) {
+    _repository.removeSavedOutfit(id);
+    notifyListeners();
+  }
+
   Outfit generateOutfit({
     String? occasion,
     String? weather,

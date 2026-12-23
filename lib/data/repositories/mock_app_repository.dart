@@ -1,4 +1,4 @@
-﻿import 'package:staily_app/data/models/clothing_item.dart';
+import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/data/models/outfit_piece.dart';
 import 'package:staily_app/data/models/packing_item.dart';
@@ -87,6 +87,11 @@ class MockAppRepository implements AppRepository {
   @override
   void saveOutfit(String id) {
     _savedOutfitIds.add(id);
+  }
+
+  @override
+  void removeSavedOutfit(String id) {
+    _savedOutfitIds.remove(id);
   }
 
   @override
