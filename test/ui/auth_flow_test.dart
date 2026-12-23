@@ -12,6 +12,7 @@ import 'package:staily_app/ui/screens/forgot_password/forgot_password_screen.dar
 import 'package:staily_app/ui/screens/login/login_screen.dart';
 import 'package:staily_app/ui/screens/signup/signup_screen.dart';
 import 'package:staily_app/ui/screens/splash/splash_screen.dart';
+import 'package:staily_app/ui/widgets/staily_button.dart';
 
 void main() {
   late Database db;
@@ -159,7 +160,9 @@ void main() {
       await type(tester, 'forgot-email', 'shahd@example.com');
       await type(tester, 'forgot-password', 'newpass1');
       await type(tester, 'forgot-confirm', 'newpass1');
-      await tapText(tester, 'Reset password');
+      // The screen title has the same text, so tap the button itself.
+      await tester.tap(find.widgetWithText(PrimaryButton, 'Reset password'));
+      await tester.pumpAndSettle();
       expect(find.text('Welcome back'), findsOneWidget);
       final user =
           await service.login(email: 'shahd@example.com', password: 'newpass1');
@@ -171,7 +174,9 @@ void main() {
       await type(tester, 'forgot-email', 'nobody@example.com');
       await type(tester, 'forgot-password', 'newpass1');
       await type(tester, 'forgot-confirm', 'newpass1');
-      await tapText(tester, 'Reset password');
+      // The screen title has the same text, so tap the button itself.
+      await tester.tap(find.widgetWithText(PrimaryButton, 'Reset password'));
+      await tester.pumpAndSettle();
       expect(find.text('No account uses this email.'), findsOneWidget);
     });
   });

@@ -19,6 +19,9 @@ abstract class AppRepository {
   Future<void> toggleFavoriteItem(String id);
   Future<void> saveOutfit(String id);
   Future<void> removeSavedOutfit(String id);
+  List<Trip> getTrips();
+  Future<void> addTrip(Trip trip);
+  Future<void> deleteTrip(String id);
   Future<void> addClothingItem(ClothingItem item);
   Future<void> updateClothingItem(ClothingItem item);
   Future<void> deleteClothingItem(String id);
@@ -65,6 +68,15 @@ class EmptyAppRepository implements AppRepository {
 
   @override
   Future<void> removeSavedOutfit(String id) async {}
+
+  @override
+  List<Trip> getTrips() => const [];
+
+  @override
+  Future<void> addTrip(Trip trip) async {}
+
+  @override
+  Future<void> deleteTrip(String id) async {}
 
   @override
   Future<void> addClothingItem(ClothingItem item) async {}

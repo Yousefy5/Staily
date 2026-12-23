@@ -77,6 +77,19 @@ class MockAppRepository implements AppRepository {
   }
 
   @override
+  List<Trip> getTrips() => List.unmodifiable(trips);
+
+  @override
+  Future<void> addTrip(Trip trip) async {
+    trips.add(trip);
+  }
+
+  @override
+  Future<void> deleteTrip(String id) async {
+    trips.removeWhere((t) => t.id == id);
+  }
+
+  @override
   Future<void> addClothingItem(ClothingItem item) async {
     _items.add(item);
   }
