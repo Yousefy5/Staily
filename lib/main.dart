@@ -3,13 +3,16 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:staily_app/data/database/app_database.dart';
 import 'package:staily_app/data/repositories/sqlite_app_repository.dart';
+import 'package:staily_app/data/repositories/user_repository.dart';
 import 'package:staily_app/data/repositories/app_repository.dart';
+import 'package:staily_app/logic/providers/auth_provider.dart';
 import 'package:staily_app/logic/providers/closet_provider.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
 import 'package:staily_app/logic/providers/packing_provider.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/settings_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
+import 'package:staily_app/logic/services/auth_service.dart';
 import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/logic/services/image_storage.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
@@ -20,12 +23,14 @@ class StailyRoot extends StatefulWidget {
   final AppRepository? repository;
   final SharedPreferences prefs;
   final ImageStorage? imageStorage;
+  final AuthService authService;
 
   const StailyRoot({
     super.key,
     this.repository,
     this.imageStorage,
     required this.prefs,
+    required this.authService,
   });
 
   @override
@@ -55,6 +60,9 @@ class _StailyRootState extends State<StailyRoot> {
         ),
         ChangeNotifierProvider<SettingsProvider>(
           create: (_) => SettingsProvider(widget.prefs),
+        ),
+        ChangeNotifierProvider<AuthProvider>(
+          create: (_) => AuthProvider(widget.authService),
         ),
         ChangeNotifierProvider<ClosetProvider>(
           create: (_) => ClosetProvider(repository: _repository),
@@ -113,6 +121,7 @@ class _StailyBootstrapState extends State<StailyBootstrap> {
     final database = await AppDatabase.open();
     return StailyRoot(
       prefs: prefs,
+      authService: AuthService(UserRepository(database), prefs),
       repository: await SqliteAppRepository.load(database),
       imageStorage: await ImageStorage.create(),
     );

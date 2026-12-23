@@ -1,9 +1,14 @@
-import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'package:staily_app/logic/providers/auth_provider.dart';
+import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/theme/app_colors.dart';
+import 'package:staily_app/ui/theme/app_radius.dart';
 
-/// Splash screen: shows the logo, then opens the Landing screen.
+/// Shows the logo, checks the saved session, then opens Home (logged in)
+/// or Landing (logged out).
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
   static const routeName = AppRoutes.splash;
@@ -13,21 +18,24 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  Timer? _timer;
-
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(seconds: 2), () {
-      if (!mounted) return;
-      Navigator.of(context).pushReplacementNamed(AppRoutes.landing);
-    });
+    _start();
   }
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
+  Future<void> _start() async {
+    final auth = context.read<AuthProvider>();
+    final navigator = Navigator.of(context);
+    // The logo stays for two seconds while the saved session is checked.
+    await Future.wait<void>([
+      Future<void>.delayed(const Duration(seconds: 2)),
+      runSafely<void>(auth.restoreSession, onError: (_) {}),
+    ]);
+    if (!mounted) return;
+    navigator.pushReplacementNamed(
+      auth.isLoggedIn ? AppRoutes.home : AppRoutes.landing,
+    );
   }
 
   @override
@@ -36,17 +44,23 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: cs.surface,
       body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset('assets/logo/logo.png', width: 140, height: 140),
-            const SizedBox(height: 16),
-            Text('St-AI-ly',
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w600)),
-          ],
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 800),
+          curve: Curves.easeOutCubic,
+          builder: (context, value, child) => Opacity(
+            opacity: value,
+            child: Transform.scale(scale: 0.9 + 0.1 * value, child: child),
+          ),
+          child: Container(
+            width: 280,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: AppColors.cardLight,
+              borderRadius: AppRadius.hero,
+            ),
+            child: Image.asset('assets/logo/logo.png', fit: BoxFit.contain),
+          ),
         ),
       ),
     );

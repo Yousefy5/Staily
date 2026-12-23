@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:staily_app/logic/providers/auth_provider.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/settings_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
@@ -13,9 +14,10 @@ import 'package:staily_app/ui/widgets/staily_row.dart';
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
-  void _logOut(BuildContext context) {
-    Navigator.of(context)
-        .pushNamedAndRemoveUntil(AppRoutes.landing, (route) => false);
+  Future<void> _logOut(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    await context.read<AuthProvider>().logout();
+    navigator.pushNamedAndRemoveUntil(AppRoutes.landing, (route) => false);
   }
 
   void _open(BuildContext context, String route) {
