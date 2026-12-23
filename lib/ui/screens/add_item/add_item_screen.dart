@@ -143,7 +143,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
       padding: const EdgeInsets.only(bottom: 16),
       child: DropdownButtonFormField<String>(
         key: ValueKey('field-$label'),
-        value: value,
+        initialValue: value,
         isExpanded: true,
         decoration: InputDecoration(
           labelText: label,

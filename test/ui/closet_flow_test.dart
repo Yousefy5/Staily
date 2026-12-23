@@ -27,6 +27,11 @@ void main() {
   tearDown(() => db.close());
 
   Future<void> pumpCloset(WidgetTester tester) async {
+    // A phone-sized screen. On the wider default one, the item name on the
+    // details screen is below the fold and is not built.
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ChangeNotifierProvider(
         create: (_) => ClosetProvider(repository: repository),

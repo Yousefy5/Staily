@@ -29,7 +29,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/images/
-    - assets/images/placeholders/
     - assets/images/clothes/boys/accessories/
     - assets/images/clothes/boys/jalabiya/
     - assets/images/clothes/boys/outfits/
