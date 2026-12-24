@@ -29,17 +29,18 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
       return;
     }
     try {
-      final outfit = context.read<OutfitProvider>().generateOutfit(
-            occasion: _occasion,
-            style: _style,
+      final outfit = context.read<OutfitProvider>().composeOutfit(
+            occasion: _occasion!,
+            style: _style!,
             weather: _useWeather ? 'Sunny' : null,
+            includeAccessory: _accessories,
           );
       Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => OutfitResultScreen(outfit: outfit)),
       );
-    } on StateError {
+    } on StateError catch (error) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('No outfit matches these choices, try others')),
+        SnackBar(content: Text(error.message)),
       );
     }
   }
