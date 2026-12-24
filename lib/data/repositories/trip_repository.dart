@@ -32,6 +32,17 @@ class TripRepository {
         await txn.delete('trips', where: 'id = ?', whereArgs: [id]);
       });
 
+  /// Ticks or unticks one packing item.
+  Future<void> setItemChecked(String itemId, bool isChecked) =>
+      _db.update('packing_items', {'is_checked': isChecked ? 1 : 0},
+          where: 'id = ?', whereArgs: [itemId]);
+
+  Future<void> addItem(String tripId, PackingItem item) =>
+      _db.insert('packing_items', item.toMap(tripId));
+
+  Future<void> deleteItem(String itemId) =>
+      _db.delete('packing_items', where: 'id = ?', whereArgs: [itemId]);
+
   Future<List<Trip>> _load(String where, List<Object?> args) async {
     final rows = await _db.query('trips', where: where, whereArgs: args);
     final trips = <Trip>[];

@@ -24,6 +24,9 @@ abstract class AppRepository {
   List<Trip> getTrips();
   Future<void> addTrip(Trip trip);
   Future<void> deleteTrip(String id);
+  Future<void> setPackingItemChecked(String itemId, bool isChecked);
+  Future<void> addPackingItem(String tripId, PackingItem item);
+  Future<void> deletePackingItem(String itemId);
   Future<void> addClothingItem(ClothingItem item);
   Future<void> updateClothingItem(ClothingItem item);
   Future<void> deleteClothingItem(String id);
@@ -85,6 +88,15 @@ class EmptyAppRepository implements AppRepository {
 
   @override
   Future<void> deleteTrip(String id) async {}
+
+  @override
+  Future<void> setPackingItemChecked(String itemId, bool isChecked) async {}
+
+  @override
+  Future<void> addPackingItem(String tripId, PackingItem item) async {}
+
+  @override
+  Future<void> deletePackingItem(String itemId) async {}
 
   @override
   Future<void> addClothingItem(ClothingItem item) async {}

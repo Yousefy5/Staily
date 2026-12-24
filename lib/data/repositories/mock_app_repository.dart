@@ -111,6 +111,47 @@ class MockAppRepository implements AppRepository {
   }
 
   @override
+  Future<void> setPackingItemChecked(String itemId, bool isChecked) async {
+    for (final trip in trips) {
+      for (final item in trip.packingList) {
+        if (item.id == itemId) item.isChecked = isChecked;
+      }
+    }
+  }
+
+  @override
+  Future<void> addPackingItem(String tripId, PackingItem item) async {
+    _changePackingList(tripId, (list) => [...list, item]);
+  }
+
+  @override
+  Future<void> deletePackingItem(String itemId) async {
+    for (final trip in List<Trip>.of(trips)) {
+      _changePackingList(
+          trip.id, (list) => list.where((i) => i.id != itemId).toList());
+    }
+  }
+
+  /// Trips are immutable, so the changed trip replaces the old one.
+  void _changePackingList(
+    String tripId,
+    List<PackingItem> Function(List<PackingItem> list) change,
+  ) {
+    final index = trips.indexWhere((t) => t.id == tripId);
+    if (index == -1) return;
+    final old = trips[index];
+    trips[index] = Trip(
+      id: old.id,
+      userId: old.userId,
+      destination: old.destination,
+      days: old.days,
+      activities: old.activities,
+      weather: old.weather,
+      packingList: change(old.packingList),
+    );
+  }
+
+  @override
   Future<void> addClothingItem(ClothingItem item) async {
     _items.add(item);
   }

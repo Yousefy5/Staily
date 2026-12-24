@@ -67,7 +67,7 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
   void _open(Trip trip) {
     Navigator.of(context).pushNamed(
       AppRoutes.packingList,
-      arguments: {'trip': trip, 'items': trip.packingList},
+      arguments: {'trip': trip},
     );
   }
 
