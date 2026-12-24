@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import 'package:staily_app/logic/providers/auth_provider.dart';
+import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_spacing.dart';
+import 'package:staily_app/ui/widgets/auth_error.dart';
 import 'package:staily_app/ui/widgets/staily_button.dart';
 import 'package:staily_app/ui/widgets/staily_input.dart';
 
@@ -18,6 +22,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
+  bool _loading = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -55,17 +61,33 @@ class _SignUpScreenState extends State<SignUpScreen> {
     return null;
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Account created successfully')),
-    );
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      AppRoutes.home,
-      (route) => false,
-    );
+  Future<void> _submit() async {
+    if (_loading || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    final auth = context.read<AuthProvider>();
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await auth.signUp(
+        _nameController.text,
+        _emailController.text,
+        _passwordController.text,
+      );
+      if (!mounted) return;
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Account created successfully')),
+      );
+      navigator.pushNamedAndRemoveUntil(AppRoutes.home, (route) => false);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = friendlyMessage(error);
+      });
+    }
   }
 
   @override
@@ -104,12 +126,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       const SizedBox(height: AppSpacing.s24),
                       AppInput(
+                        key: const ValueKey('signup-name'),
                         label: 'Full name',
                         controller: _nameController,
                         validator: _validateName,
                       ),
                       const SizedBox(height: AppSpacing.s12),
                       AppInput(
+                        key: const ValueKey('signup-email'),
                         label: 'Email',
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
@@ -117,6 +141,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       const SizedBox(height: AppSpacing.s12),
                       AppInput(
+                        key: const ValueKey('signup-password'),
                         label: 'Password',
                         controller: _passwordController,
                         obscureText: true,
@@ -124,13 +149,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                       const SizedBox(height: AppSpacing.s12),
                       AppInput(
+                        key: const ValueKey('signup-confirm'),
                         label: 'Confirm password',
                         controller: _confirmController,
                         obscureText: true,
                         validator: _validateConfirm,
                       ),
                       const SizedBox(height: AppSpacing.s12),
-                      PrimaryButton(label: 'Sign up', onPressed: _submit),
+                      AuthError(_error),
+                      PrimaryButton(
+                        label: 'Sign up',
+                        onPressed: _submit,
+                        isLoading: _loading,
+                      ),
                       const SizedBox(height: AppSpacing.s16),
                     ],
                   ),

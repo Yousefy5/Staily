@@ -10,6 +10,7 @@ import 'package:staily_app/data/repositories/app_repository.dart';
 import 'package:staily_app/data/repositories/clothing_repository.dart';
 import 'package:staily_app/data/repositories/outfit_repository.dart';
 import 'package:staily_app/data/repositories/user_repository.dart';
+import 'package:staily_app/data/repositories/trip_repository.dart';
 
 /// The database behind [AppRepository]. Screens read synchronously, so this
 /// keeps a copy in memory and refreshes it after every write.
@@ -21,13 +22,16 @@ class SqliteAppRepository implements AppRepository {
   final OutfitRepository _outfitStore;
   final UserRepository _users;
   User? _guest;
+  final TripRepository _tripStore;
   List<ClothingItem> _items = [];
   List<Outfit> _outfits = [];
+  List<Trip> _trips = [];
 
   SqliteAppRepository._(Database db)
       : _clothing = ClothingRepository(db),
         _outfitStore = OutfitRepository(db),
-        _users = UserRepository(db);
+        _users = UserRepository(db),
+        _tripStore = TripRepository(db);
 
   static Future<SqliteAppRepository> load(Database db) async {
     final repository = SqliteAppRepository._(db);
@@ -39,6 +43,7 @@ class SqliteAppRepository implements AppRepository {
     _items = await _clothing.getAll(_userId);
     _outfits = await _outfitStore.getAll(_userId);
     _guest = await _users.getById(_userId);
+    _trips = await _tripStore.getAll(_userId);
   }
 
   @override
@@ -93,6 +98,30 @@ class SqliteAppRepository implements AppRepository {
     if (outfit == null) return;
     outfit.isSaved = true;
     await _outfitStore.update(outfit);
+    await _reload();
+  }
+
+  @override
+  Future<void> removeSavedOutfit(String id) async {
+    final outfit = await _outfitStore.getById(id);
+    if (outfit == null) return;
+    outfit.isSaved = false;
+    await _outfitStore.update(outfit);
+    await _reload();
+  }
+
+  @override
+  List<Trip> getTrips() => List.unmodifiable(_trips);
+
+  @override
+  Future<void> addTrip(Trip trip) async {
+    await _tripStore.add(trip);
+    await _reload();
+  }
+
+  @override
+  Future<void> deleteTrip(String id) async {
+    await _tripStore.delete(id);
     await _reload();
   }
 

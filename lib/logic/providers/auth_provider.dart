@@ -31,6 +31,9 @@ class AuthProvider extends ChangeNotifier {
     _setUser(null);
   }
 
+  Future<void> resetPassword(String email, String newPassword) =>
+      _service.resetPassword(email: email, newPassword: newPassword);
+
   void _setUser(User? user) {
     _user = user;
     notifyListeners();

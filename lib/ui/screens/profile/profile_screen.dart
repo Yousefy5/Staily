@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'package:staily_app/ui/screens/about/about_screen.dart';
+import 'package:staily_app/logic/providers/auth_provider.dart';
 import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
@@ -78,14 +79,15 @@ class ProfileScreen extends StatelessWidget {
               ),
               Text('Appearance',
                   style: TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w600, color: c.text)),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: c.text)),
               const SizedBox(height: 10),
               const _ThemeSwitch(),
               const SizedBox(height: 16),
               _Tile(
                 title: 'Wardrobe analytics',
-                onTap: () =>
-                    Navigator.pushNamed(context, AppRoutes.analytics),
+                onTap: () => Navigator.pushNamed(context, AppRoutes.analytics),
               ),
               _Tile(
                 title: 'Travel packing',
@@ -102,7 +104,12 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 24),
               Center(
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    final navigator = Navigator.of(context);
+                    await context.read<AuthProvider>().logout();
+                    navigator.pushNamedAndRemoveUntil(
+                        AppRoutes.landing, (route) => false);
+                  },
                   child: Text('Log out',
                       style: TextStyle(
                           fontSize: 15,
@@ -151,8 +158,8 @@ class _ThemeSwitch extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration:
-          BoxDecoration(color: c.track, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(
+          color: c.track, borderRadius: BorderRadius.circular(18)),
       child: Row(children: [
         segment('Light', !isDark, ThemeMode.light),
         segment('Dark', isDark, ThemeMode.dark),
@@ -163,10 +170,9 @@ class _ThemeSwitch extends StatelessWidget {
 
 class _Tile extends StatelessWidget {
   final String title;
-  final String? trailingText;
   final VoidCallback onTap;
 
-  const _Tile({required this.title, this.trailingText, required this.onTap});
+  const _Tile({required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -195,12 +201,6 @@ class _Tile extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                           color: c.text)),
                 ),
-                if (trailingText != null)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 6),
-                    child: Text(trailingText!,
-                        style: TextStyle(fontSize: 14, color: c.subText)),
-                  ),
                 Icon(Icons.chevron_right, color: c.text),
               ],
             ),

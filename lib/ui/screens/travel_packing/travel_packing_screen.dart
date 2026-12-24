@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import 'package:staily_app/data/models/trip.dart';
 import 'package:staily_app/logic/providers/packing_provider.dart';
+import 'package:staily_app/logic/services/error_handler.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
+import 'package:staily_app/ui/widgets/staily_card.dart';
 
 class TravelPackingScreen extends StatefulWidget {
   const TravelPackingScreen({super.key});
@@ -21,6 +23,7 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
   final _daysController = TextEditingController();
   final Set<String> _selectedActivities = {};
   String? _weather;
+  bool _saving = false;
 
   @override
   void dispose() {
@@ -29,8 +32,8 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
     super.dispose();
   }
 
-  void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+  Future<void> _submit() async {
+    if (_saving || !_formKey.currentState!.validate()) return;
     if (_selectedActivities.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Choose at least one activity')),
@@ -44,14 +47,59 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
       activities: _selectedActivities.toList(),
       weather: _weather ?? '',
     );
-    final items = context.read<PackingProvider>().generatePackingList(trip);
+    final packing = context.read<PackingProvider>();
+    setState(() => _saving = true);
+    final saved = await runSafely(
+      () => packing.createTrip(trip),
+      onError: _showMessage,
+    );
+    if (!mounted) return;
+    setState(() => _saving = false);
+    if (saved != null) _open(saved);
+  }
+
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  void _open(Trip trip) {
     Navigator.of(context).pushNamed(
       AppRoutes.packingList,
-      arguments: {'trip': trip, 'items': items},
+      arguments: {'trip': trip, 'items': trip.packingList},
     );
   }
+
+  Future<void> _delete(Trip trip) async {
+    final packing = context.read<PackingProvider>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Delete trip?'),
+        content: Text('${trip.destination} and its packing list will be removed.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await runSafely(
+      () => packing.deleteTrip(trip.id),
+      onError: _showMessage,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final trips = context.watch<PackingProvider>().trips;
     return Scaffold(
       appBar: AppBar(title: const Text('Travel Packing')),
       body: SingleChildScrollView(
@@ -86,7 +134,7 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
               ),
               const SizedBox(height: 16),
               DropdownButtonFormField<String>(
-                value: _weather,
+                initialValue: _weather,
                 decoration: const InputDecoration(
                   labelText: 'Weather (optional)',
                   border: OutlineInputBorder(),
@@ -119,6 +167,30 @@ class _TravelPackingScreenState extends State<TravelPackingScreen> {
                   child: const Text('Generate packing list'),
                 ),
               ),
+              const SizedBox(height: 32),
+              Text('Your trips', style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              if (trips.isEmpty)
+                const Text('No trips yet. Fill in the form to plan one.'),
+              for (final trip in trips)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: StailyCard(
+                    padding: EdgeInsets.zero,
+                    child: ListTile(
+                      title: Text(trip.destination),
+                      subtitle: Text(
+                          '${trip.days} ${trip.days == 1 ? 'day' : 'days'}, '
+                          '${trip.packingList.length} items'),
+                      onTap: () => _open(trip),
+                      trailing: IconButton(
+                        tooltip: 'Delete ${trip.destination}',
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: () => _delete(trip),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
