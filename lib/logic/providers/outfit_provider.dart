@@ -88,33 +88,66 @@ class OutfitProvider extends ChangeNotifier {
       return matched.isNotEmpty ? matched : candidates;
     }
 
-    final topPool = seasonPool(tops);
-    final bottomPool = seasonPool(bottoms);
+    int itemScore(ClothingItem item) =>
+        _scoreForOccasion(item, occasion) + _scoreForStyle(item, style);
 
-    var selectedTop = topPool.first;
-    var selectedBottom = bottomPool.first;
-    var foundCompatiblePair = false;
-    for (final top in topPool) {
-      for (final bottom in bottomPool) {
-        if (_isCompatible(top, bottom)) {
-          selectedTop = top;
-          selectedBottom = bottom;
-          foundCompatiblePair = true;
-          break;
-        }
-      }
-      if (foundCompatiblePair) break;
+    List<ClothingItem> scorePool(List<ClothingItem> candidates) {
+      if (candidates.isEmpty) return candidates;
+      final qualified = candidates.where((i) => itemScore(i) >= 3).toList();
+      return qualified.isNotEmpty ? qualified : candidates;
     }
 
+    final topPool = scorePool(seasonPool(tops));
+    final bottomPool = scorePool(seasonPool(bottoms));
+
+    final compatiblePairs = <(ClothingItem, ClothingItem)>[];
+    final allPairs = <(ClothingItem, ClothingItem)>[];
+    for (final top in topPool) {
+      for (final bottom in bottomPool) {
+        final pair = (top, bottom);
+        allPairs.add(pair);
+        if (_isCompatible(top, bottom)) {
+          compatiblePairs.add(pair);
+        }
+      }
+    }
+
+    final pairCandidates =
+        compatiblePairs.isNotEmpty ? compatiblePairs : allPairs;
+    var bestPairScore = -1;
+    final bestPairs = <(ClothingItem, ClothingItem)>[];
+    for (final pair in pairCandidates) {
+      final score = itemScore(pair.$1) + itemScore(pair.$2);
+      if (score > bestPairScore) {
+        bestPairScore = score;
+        bestPairs
+          ..clear()
+          ..add(pair);
+      } else if (score == bestPairScore) {
+        bestPairs.add(pair);
+      }
+    }
+
+    final (selectedTop, selectedBottom) =
+        bestPairs[_generatedCount % bestPairs.length];
+
     final selected = <ClothingItem>[selectedTop, selectedBottom];
-    final shoes = _pickBestMatch(seasonPool(byType('shoes')), selected);
+    final shoes = _pickBestMatch(
+      scorePool(seasonPool(byType('shoes'))),
+      selected,
+      itemScore,
+    );
     if (shoes != null) {
       selected.add(shoes);
     }
 
     ClothingItem? accessory;
     if (includeAccessory) {
-      accessory = _pickBestMatch(seasonPool(byType('accessory')), selected);
+      accessory = _pickBestMatch(
+        scorePool(seasonPool(byType('accessory'))),
+        selected,
+        itemScore,
+      );
       if (accessory != null) {
         selected.add(accessory);
       }
@@ -142,6 +175,102 @@ class OutfitProvider extends ChangeNotifier {
     _currentOutfit = outfit;
     notifyListeners();
     return outfit;
+  }
+
+  int _scoreForOccasion(ClothingItem item, String occasion) {
+    final target = occasion.trim().toLowerCase();
+    final name = item.name.trim().toLowerCase();
+    final type = item.type.trim().toLowerCase();
+    final color = item.color.trim().toLowerCase();
+    final material = item.material.trim().toLowerCase();
+    final brand = item.brand.trim().toLowerCase();
+
+    switch (target) {
+      case 'formal':
+        if (name.contains('hoodie') ||
+            name.contains('sweatpants') ||
+            name.contains('sweatshirt') ||
+            name.contains('tee')) {
+          return 0;
+        }
+        if (material == 'linen' ||
+            material == 'leather' ||
+            name.contains('shirt') ||
+            name.contains('trousers') ||
+            name.contains('blazer')) {
+          return 3;
+        }
+        if (const {
+          'black',
+          'grey',
+          'beige',
+          'brown',
+          'white',
+          'navy',
+        }.contains(color)) {
+          return 1;
+        }
+        return 0;
+      case 'casual':
+        if (name.contains('tee') ||
+            name.contains('hoodie') ||
+            name.contains('sweatshirt') ||
+            name.contains('jeans') ||
+            name.contains('cargo') ||
+            name.contains('sneakers')) {
+          return 3;
+        }
+        return 1;
+      case 'sport':
+        if (name.contains('sweatpants') ||
+            name.contains('sweatshirt') ||
+            name.contains('sneakers') ||
+            brand == 'nike' ||
+            brand == 'adidas') {
+          return 3;
+        }
+        if (material == 'linen' || material == 'leather') {
+          return 0;
+        }
+        return 1;
+      case 'party':
+        if (color == 'black' || color == 'white' || type == 'shoes') {
+          return 2;
+        }
+        return 1;
+      default:
+        return 1;
+    }
+  }
+
+  int _scoreForStyle(ClothingItem item, String style) {
+    final target = style.trim().toLowerCase();
+    final name = item.name.trim().toLowerCase();
+    final material = item.material.trim().toLowerCase();
+
+    switch (target) {
+      case 'streetwear':
+        if (name.contains('oversized') ||
+            name.contains('baggy') ||
+            name.contains('wide')) {
+          return 3;
+        }
+        if (name.contains('jeans') || name.contains('cargo')) {
+          return 2;
+        }
+        return 1;
+      case 'classic':
+        if (name.contains('shirt') ||
+            name.contains('trousers') ||
+            material == 'leather') {
+          return 3;
+        }
+        return 1;
+      case 'sporty':
+        return _scoreForOccasion(item, 'sport');
+      default:
+        return 1;
+    }
   }
 
   String? _seasonForWeather(String? weather) {
@@ -180,18 +309,28 @@ class OutfitProvider extends ChangeNotifier {
   ClothingItem? _pickBestMatch(
     List<ClothingItem> candidates,
     List<ClothingItem> selected,
+    int Function(ClothingItem) styleScore,
   ) {
     if (candidates.isEmpty) return null;
-    var best = candidates.first;
-    var bestScore = _compatibilityScore(best, selected);
-    for (final candidate in candidates.skip(1)) {
-      final score = _compatibilityScore(candidate, selected);
-      if (score > bestScore) {
-        best = candidate;
-        bestScore = score;
+    var bestCompatibility = -1;
+    var bestStyleScore = -1;
+    final bestCandidates = <ClothingItem>[];
+    for (final candidate in candidates) {
+      final compatibility = _compatibilityScore(candidate, selected);
+      final score = styleScore(candidate);
+      if (compatibility > bestCompatibility ||
+          (compatibility == bestCompatibility && score > bestStyleScore)) {
+        bestCompatibility = compatibility;
+        bestStyleScore = score;
+        bestCandidates
+          ..clear()
+          ..add(candidate);
+      } else if (compatibility == bestCompatibility &&
+          score == bestStyleScore) {
+        bestCandidates.add(candidate);
       }
     }
-    return best;
+    return bestCandidates[_generatedCount % bestCandidates.length];
   }
 
   int _compatibilityScore(
