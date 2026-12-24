@@ -18,6 +18,7 @@ abstract class AppRepository {
   Profile getProfile();
   Future<void> updateProfile(Profile profile);
   Future<void> toggleFavoriteItem(String id);
+  Future<void> addOutfit(Outfit outfit);
   Future<void> saveOutfit(String id);
   Future<void> removeSavedOutfit(String id);
   List<Trip> getTrips();
@@ -66,6 +67,9 @@ class EmptyAppRepository implements AppRepository {
 
   @override
   Future<void> toggleFavoriteItem(String id) async {}
+
+  @override
+  Future<void> addOutfit(Outfit outfit) async {}
 
   @override
   Future<void> saveOutfit(String id) async {}

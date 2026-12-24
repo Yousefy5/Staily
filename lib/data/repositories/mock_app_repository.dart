@@ -73,6 +73,21 @@ class MockAppRepository implements AppRepository {
   }
 
   @override
+  Future<void> addOutfit(Outfit outfit) async {
+    final i = _outfits.indexWhere((o) => o.id == outfit.id);
+    if (i == -1) {
+      _outfits.add(outfit);
+    } else {
+      _outfits[i] = outfit;
+    }
+    if (outfit.isSaved) {
+      _savedOutfitIds.add(outfit.id);
+    } else {
+      _savedOutfitIds.remove(outfit.id);
+    }
+  }
+
+  @override
   Future<void> saveOutfit(String id) async {
     _savedOutfitIds.add(id);
   }

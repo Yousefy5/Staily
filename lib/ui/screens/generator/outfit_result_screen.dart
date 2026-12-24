@@ -149,10 +149,20 @@ class OutfitResultScreen extends StatelessWidget {
           ElevatedButton(
             onPressed: () async {
               final messenger = ScaffoldMessenger.of(context);
+              final repository = context.read<AppRepository>();
               final provider = context.read<OutfitProvider>();
               var failed = false;
               await runSafely(
-                () => provider.saveOutfit(outfit.id),
+                () async {
+                  final exists =
+                      repository.getOutfits().any((o) => o.id == outfit.id);
+                  if (!exists) {
+                    outfit.isSaved = true;
+                    await provider.addOutfit(outfit);
+                  } else {
+                    await provider.saveOutfit(outfit.id);
+                  }
+                },
                 onError: (message) {
                   failed = true;
                   messenger.showSnackBar(SnackBar(content: Text(message)));

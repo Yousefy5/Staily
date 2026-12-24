@@ -93,6 +93,12 @@ class SqliteAppRepository implements AppRepository {
   List<Outfit> getSavedOutfits() => _outfits.where((o) => o.isSaved).toList();
 
   @override
+  Future<void> addOutfit(Outfit outfit) async {
+    await _outfitStore.add(outfit);
+    await _reload();
+  }
+
+  @override
   Future<void> saveOutfit(String id) async {
     final outfit = await _outfitStore.getById(id);
     if (outfit == null) return;
