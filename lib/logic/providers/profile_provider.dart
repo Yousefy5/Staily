@@ -14,6 +14,18 @@ class ProfileProvider extends ChangeNotifier {
 
   Profile get profile => _profile;
 
+  Future<void> update({required String name, required String avatarPath}) async {
+    await _repository.updateProfile(Profile(
+      id: _profile.id,
+      name: name,
+      email: _profile.email,
+      avatarPath: avatarPath,
+      preferredStyle: _profile.preferredStyle,
+      location: _profile.location,
+    ));
+    refresh();
+  }
+
   void refresh() {
     _profile = _repository.getProfile();
     notifyListeners();

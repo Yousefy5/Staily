@@ -5,9 +5,11 @@ import 'package:staily_app/data/models/outfit.dart';
 import 'package:staily_app/data/models/packing_item.dart';
 import 'package:staily_app/data/models/profile.dart';
 import 'package:staily_app/data/models/trip.dart';
+import 'package:staily_app/data/models/user.dart';
 import 'package:staily_app/data/repositories/app_repository.dart';
 import 'package:staily_app/data/repositories/clothing_repository.dart';
 import 'package:staily_app/data/repositories/outfit_repository.dart';
+import 'package:staily_app/data/repositories/user_repository.dart';
 import 'package:staily_app/data/repositories/trip_repository.dart';
 
 /// The database behind [AppRepository]. Screens read synchronously, so this
@@ -18,6 +20,8 @@ class SqliteAppRepository implements AppRepository {
 
   final ClothingRepository _clothing;
   final OutfitRepository _outfitStore;
+  final UserRepository _users;
+  User? _guest;
   final TripRepository _tripStore;
   List<ClothingItem> _items = [];
   List<Outfit> _outfits = [];
@@ -26,6 +30,7 @@ class SqliteAppRepository implements AppRepository {
   SqliteAppRepository._(Database db)
       : _clothing = ClothingRepository(db),
         _outfitStore = OutfitRepository(db),
+        _users = UserRepository(db),
         _tripStore = TripRepository(db);
 
   static Future<SqliteAppRepository> load(Database db) async {
@@ -37,6 +42,7 @@ class SqliteAppRepository implements AppRepository {
   Future<void> _reload() async {
     _items = await _clothing.getAll(_userId);
     _outfits = await _outfitStore.getAll(_userId);
+    _guest = await _users.getById(_userId);
     _trips = await _tripStore.getAll(_userId);
   }
 
@@ -123,5 +129,37 @@ class SqliteAppRepository implements AppRepository {
   List<PackingItem> generatePackingList(Trip trip) => buildPackingList(trip);
 
   @override
-  Profile getProfile() => demoProfile;
+  Profile getProfile() {
+    final guest = _guest;
+    if (guest == null) return demoProfile;
+    return Profile(
+      id: guest.id,
+      name: guest.name,
+      email: demoProfile.email,
+      avatarPath: guest.avatarPath,
+      preferredStyle: guest.preferredStyle,
+      location: guest.location,
+    );
+  }
+
+  /// Until sign-in is connected, the edits are kept in one guest row.
+  @override
+  Future<void> updateProfile(Profile profile) async {
+    final guest = User(
+      id: _userId,
+      name: profile.name,
+      email: '',
+      passwordHash: '',
+      salt: '',
+      avatarPath: profile.avatarPath,
+      preferredStyle: profile.preferredStyle,
+      location: profile.location,
+    );
+    if (_guest == null) {
+      await _users.add(guest);
+    } else {
+      await _users.update(guest);
+    }
+    await _reload();
+  }
 }
