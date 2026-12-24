@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import 'package:staily_app/data/models/clothing_item.dart';
@@ -9,6 +11,7 @@ class OutfitProvider extends ChangeNotifier {
   final AppRepository _repository;
   Outfit? _currentOutfit;
   int _generatedCount = 0;
+  final Random _random = Random();
 
   OutfitProvider({AppRepository? repository})
       : _repository = repository ?? const EmptyAppRepository();
@@ -99,7 +102,7 @@ class OutfitProvider extends ChangeNotifier {
     List<ClothingItem> scorePool(List<ClothingItem> candidates) {
       if (candidates.isEmpty) return candidates;
       final qualified = candidates.where((i) => itemScore(i) >= 3).toList();
-      return qualified.isNotEmpty ? qualified : candidates;
+      return qualified.length >= 3 ? qualified : candidates;
     }
 
     final topPool = scorePool(seasonPool(tops));
@@ -133,8 +136,23 @@ class OutfitProvider extends ChangeNotifier {
       }
     }
 
-    final (selectedTop, selectedBottom) =
-        bestPairs[_generatedCount % bestPairs.length];
+    bool isSameAsLastPair((ClothingItem, ClothingItem) pair) {
+      final last = _currentOutfit;
+      if (last == null) return false;
+      String? topId;
+      String? bottomId;
+      for (final piece in last.pieces) {
+        if (piece.role == 'top') topId = piece.clothingItemId;
+        if (piece.role == 'bottom') bottomId = piece.clothingItemId;
+      }
+      return topId == pair.$1.id && bottomId == pair.$2.id;
+    }
+
+    var pickedPair = bestPairs[_random.nextInt(bestPairs.length)];
+    if (bestPairs.length > 1 && isSameAsLastPair(pickedPair)) {
+      pickedPair = bestPairs[_random.nextInt(bestPairs.length)];
+    }
+    final (selectedTop, selectedBottom) = pickedPair;
 
     final selected = <ClothingItem>[selectedTop, selectedBottom];
     final shoes = _pickBestMatch(
@@ -182,67 +200,131 @@ class OutfitProvider extends ChangeNotifier {
     return outfit;
   }
 
+  static const _sportyWords = [
+    'sport',
+    'gym',
+    'track',
+    'tracksuit',
+    'jersey',
+    'hoodie',
+    'sweatshirt',
+    'sweatpants',
+    'joggers',
+    'sneakers',
+    'trainers',
+    'running',
+    'training',
+    'shorts',
+    'leggings',
+    'nike',
+    'adidas',
+    'puma',
+    'reebok',
+  ];
+
+  static const _formalWords = [
+    'shirt',
+    'blouse',
+    'trousers',
+    'chinos',
+    'blazer',
+    'suit',
+    'jacket',
+    'coat',
+    'loafer',
+    'oxford',
+    'derby',
+    'heels',
+    'formal',
+    'linen',
+    'leather',
+    'suede',
+    'polo',
+  ];
+
+  static const _casualWords = [
+    'tee',
+    't-shirt',
+    'top',
+    'polo',
+    'jeans',
+    'denim',
+    'cargo',
+    'hoodie',
+    'sweatshirt',
+    'sweater',
+    'cardigan',
+    'knit',
+    'shorts',
+    'skirt',
+    'sneakers',
+    'cap',
+  ];
+
+  static const _comfyWords = [
+    'hoodie',
+    'sweatshirt',
+    'sweatpants',
+    'joggers',
+    'oversized',
+    'baggy',
+    'wide',
+    'knit',
+    'fleece',
+    'soft',
+    'loose',
+  ];
+
+  static const _streetwearWords = [
+    'baggy',
+    'oversized',
+    'wide',
+    'cargo',
+    'denim',
+  ];
+
+  static const _minimalColors = {
+    'white',
+    'black',
+    'grey',
+    'beige',
+  };
+
+  String _searchText(ClothingItem item) =>
+      '${item.name} ${item.material} ${item.brand} ${item.color}'.toLowerCase();
+
+  bool _hasAnyKeyword(String text, List<String> words) {
+    for (final word in words) {
+      if (RegExp(r'\b' + RegExp.escape(word)).hasMatch(text)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  int _scoreByKeywords(
+    String text,
+    List<String> preferred,
+    List<String> opposite,
+  ) {
+    if (_hasAnyKeyword(text, preferred)) return 3;
+    if (_hasAnyKeyword(text, opposite)) return 0;
+    return 1;
+  }
+
   int _scoreForOccasion(ClothingItem item, String occasion) {
     final target = occasion.trim().toLowerCase();
-    final name = item.name.trim().toLowerCase();
-    final type = item.type.trim().toLowerCase();
-    final color = item.color.trim().toLowerCase();
-    final material = item.material.trim().toLowerCase();
-    final brand = item.brand.trim().toLowerCase();
+    final text = _searchText(item);
 
     switch (target) {
-      case 'formal':
-        if (name.contains('hoodie') ||
-            name.contains('sweatpants') ||
-            name.contains('sweatshirt') ||
-            name.contains('tee')) {
-          return 0;
-        }
-        if (material == 'linen' ||
-            material == 'leather' ||
-            name.contains('shirt') ||
-            name.contains('trousers') ||
-            name.contains('blazer')) {
-          return 3;
-        }
-        if (const {
-          'black',
-          'grey',
-          'beige',
-          'brown',
-          'white',
-          'navy',
-        }.contains(color)) {
-          return 1;
-        }
-        return 0;
+      case 'gym':
+        return _scoreByKeywords(text, _sportyWords, _formalWords);
+      case 'outing':
+      case 'night out':
+        return _scoreByKeywords(text, _formalWords, _sportyWords);
       case 'casual':
-        if (name.contains('tee') ||
-            name.contains('hoodie') ||
-            name.contains('sweatshirt') ||
-            name.contains('jeans') ||
-            name.contains('cargo') ||
-            name.contains('sneakers')) {
-          return 3;
-        }
-        return 1;
-      case 'sport':
-        if (name.contains('sweatpants') ||
-            name.contains('sweatshirt') ||
-            name.contains('sneakers') ||
-            brand == 'nike' ||
-            brand == 'adidas') {
-          return 3;
-        }
-        if (material == 'linen' || material == 'leather') {
-          return 0;
-        }
-        return 1;
-      case 'party':
-        if (color == 'black' || color == 'white' || type == 'shoes') {
-          return 2;
-        }
-        return 1;
+      case 'university':
+        return _scoreByKeywords(text, _casualWords, _formalWords);
       default:
         return 1;
     }
@@ -250,29 +332,20 @@ class OutfitProvider extends ChangeNotifier {
 
   int _scoreForStyle(ClothingItem item, String style) {
     final target = style.trim().toLowerCase();
-    final name = item.name.trim().toLowerCase();
-    final material = item.material.trim().toLowerCase();
+    final text = _searchText(item);
 
     switch (target) {
       case 'streetwear':
-        if (name.contains('oversized') ||
-            name.contains('baggy') ||
-            name.contains('wide')) {
-          return 3;
-        }
-        if (name.contains('jeans') || name.contains('cargo')) {
-          return 2;
-        }
-        return 1;
-      case 'classic':
-        if (name.contains('shirt') ||
-            name.contains('trousers') ||
-            material == 'leather') {
-          return 3;
-        }
-        return 1;
+        return _scoreByKeywords(text, _streetwearWords, _formalWords);
+      case 'minimal':
+        final color = item.color.trim().toLowerCase();
+        return _minimalColors.contains(color) ? 3 : 1;
+      case 'comfy':
+        return _scoreByKeywords(text, _comfyWords, _formalWords);
+      case 'smart casual':
+        return _scoreByKeywords(text, _formalWords, _sportyWords);
       case 'sporty':
-        return _scoreForOccasion(item, 'sport');
+        return _scoreByKeywords(text, _sportyWords, _formalWords);
       default:
         return 1;
     }
@@ -287,14 +360,19 @@ class OutfitProvider extends ChangeNotifier {
         value.contains('clear')) {
       return 'summer';
     }
-    if (value.contains('winter') || value.contains('cold')) {
+    if (value.contains('winter') ||
+        value.contains('cold') ||
+        value.contains('snow')) {
       return 'winter';
     }
     if (value.contains('autumn') ||
         value.contains('fall') ||
         value.contains('cool') ||
         value.contains('cloudy') ||
-        value.contains('rain')) {
+        value.contains('fog') ||
+        value.contains('rain') ||
+        value.contains('shower') ||
+        value.contains('thunderstorm')) {
       return 'autumn';
     }
     if (value.contains('spring')) {
@@ -335,7 +413,7 @@ class OutfitProvider extends ChangeNotifier {
         bestCandidates.add(candidate);
       }
     }
-    return bestCandidates[_generatedCount % bestCandidates.length];
+    return bestCandidates[_random.nextInt(bestCandidates.length)];
   }
 
   int _compatibilityScore(

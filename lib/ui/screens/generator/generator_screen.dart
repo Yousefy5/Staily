@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:staily_app/data/services/weather_service.dart';
 import 'package:staily_app/logic/providers/outfit_provider.dart';
+import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/ui/screens/generator/outfit_result_screen.dart';
 import 'package:staily_app/ui/theme/app_colors.dart';
 
@@ -16,10 +18,58 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
   static const _occasions = ['casual', 'outing', 'university', 'gym', 'night out'];
   static const _styles = ['streetwear', 'minimal', 'comfy', 'smart casual', 'sporty'];
 
+  final _weatherService = OpenMeteoWeatherService();
+  CurrentWeather? _weather;
+  bool _weatherLoading = true;
+  bool _weatherFailed = false;
+
   String? _occasion = 'casual';
   String? _style = 'streetwear';
-  bool _useWeather = true;
+  bool _useWeather = false;
   bool _accessories = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadWeather();
+  }
+
+  Future<void> _loadWeather() async {
+    final location =
+        context.read<ProfileProvider?>()?.profile.location ?? 'Aswan';
+    try {
+      final weather =
+          await _weatherService.fetchCurrentWeather(location: location);
+      if (!mounted) return;
+      setState(() {
+        _weather = weather;
+        _weatherLoading = false;
+        _weatherFailed = false;
+        _useWeather = true;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _weather = null;
+        _weatherLoading = false;
+        _weatherFailed = true;
+        _useWeather = false;
+      });
+    }
+  }
+
+  IconData _weatherIcon() {
+    final code = _weather?.weatherCode;
+    if (code == null) return Icons.wb_sunny_outlined;
+    if (code == 0) return Icons.wb_sunny_outlined;
+    if (code >= 1 && code <= 3) return Icons.cloud_outlined;
+    if (code >= 45 && code <= 48) return Icons.foggy;
+    if (code >= 51 && code <= 67) return Icons.grain;
+    if (code >= 71 && code <= 77) return Icons.ac_unit;
+    if (code >= 80 && code <= 82) return Icons.grain;
+    if (code >= 95 && code <= 99) return Icons.thunderstorm_outlined;
+    return Icons.wb_sunny_outlined;
+  }
 
   void _generate() {
     if (_occasion == null || _style == null) {
@@ -32,7 +82,9 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
       final outfit = context.read<OutfitProvider>().composeOutfit(
             occasion: _occasion!,
             style: _style!,
-            weather: _useWeather ? 'Sunny' : null,
+            weather: (_useWeather && _weather != null)
+                ? _weather!.condition
+                : null,
             includeAccessory: _accessories,
           );
       Navigator.of(context).push(
@@ -87,12 +139,22 @@ class _GeneratorScreenState extends State<GeneratorScreen> {
                     const SizedBox(height: 16),
                     Card(
                       child: SwitchListTile(
-                        secondary: const Icon(Icons.wb_sunny_outlined),
-                        title: const Text('24°C · Sunny'),
-                        subtitle: const Text('Summer pieces only'),
+                        secondary: Icon(_weatherIcon()),
+                        title: Text(
+                          _weatherLoading
+                              ? 'Loading weather...'
+                              : _weatherFailed || _weather == null
+                                  ? 'Weather unavailable'
+                                  : '${_weather!.temperatureC.round()}°C · ${_weather!.condition}',
+                        ),
+                        subtitle: const Text(
+                          "Prefers pieces that match today's weather",
+                        ),
                         value: _useWeather,
                         activeThumbColor: cs.primary,
-                        onChanged: (v) => setState(() => _useWeather = v),
+                        onChanged: _weather == null
+                            ? null
+                            : (v) => setState(() => _useWeather = v),
                       ),
                     ),
                     _title('Occasion'),
