@@ -32,6 +32,7 @@ class MockAppRepository implements AppRepository {
   ];
 
   final Set<String> _savedOutfitIds = {};
+  Profile _profile = demoProfile;
 
   @override
   List<ClothingItem> getClothingItems() => List.unmodifiable(_items);
@@ -58,7 +59,12 @@ class MockAppRepository implements AppRepository {
   List<PackingItem> generatePackingList(Trip trip) => buildPackingList(trip);
 
   @override
-  Profile getProfile() => demoProfile;
+  Profile getProfile() => _profile;
+
+  @override
+  Future<void> updateProfile(Profile profile) async {
+    _profile = profile;
+  }
 
   @override
   Future<void> toggleFavoriteItem(String id) async {

@@ -6,6 +6,10 @@ import 'package:staily_app/logic/providers/profile_provider.dart';
 import 'package:staily_app/logic/providers/theme_provider.dart';
 import 'package:staily_app/ui/routes/app_routes.dart';
 import 'package:staily_app/ui/theme/app_theme.dart';
+import 'package:staily_app/data/repositories/app_repository.dart';
+import 'package:staily_app/logic/providers/closet_provider.dart';
+import 'package:staily_app/ui/screens/profile/edit_profile_screen.dart';
+import 'package:staily_app/ui/widgets/item_image.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -14,6 +18,9 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = StailyWarmPalette.of(context);
     final profile = context.watch<ProfileProvider>().profile;
+
+    final items = context.watch<ClosetProvider>().items;
+    final saved = context.read<AppRepository>().getSavedOutfits().length;
 
     return Scaffold(
       backgroundColor: c.bg,
@@ -33,16 +40,11 @@ class ProfileScreen extends StatelessWidget {
                       decoration:
                           BoxDecoration(color: c.track, shape: BoxShape.circle),
                       child: ClipOval(
-                        child: profile.avatarPath.isNotEmpty
-                            ? Image.asset(
-                                profile.avatarPath,
-                                fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) =>
-                                    Icon(Icons.person_outline,
-                                        size: 48, color: c.text),
-                              )
-                            : Icon(Icons.person_outline,
-                                size: 48, color: c.text),
+                        child: ItemImage(
+                          profile.avatarPath,
+                          fallback: Icon(Icons.person_outline,
+                              size: 48, color: c.text),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -57,7 +59,23 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(height: 12),
+              Center(
+                child: Text(
+                  '${items.length} items  |  '
+                  '${items.where((i) => i.isFavorite).length} favorites  |  '
+                  '$saved saved',
+                  style: TextStyle(fontSize: 14, color: c.subText),
+                ),
+              ),
               const SizedBox(height: 24),
+              _Tile(
+                title: 'Edit profile',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+                ),
+              ),
               Text('Appearance',
                   style: TextStyle(
                       fontSize: 15, fontWeight: FontWeight.w600, color: c.text)),
