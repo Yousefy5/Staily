@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:staily_app/data/models/clothing_item.dart';
 import 'package:staily_app/data/models/outfit.dart';
-import 'package:staily_app/data/models/packing_item.dart';
 import 'package:staily_app/data/models/trip.dart';
 import 'package:staily_app/ui/screens/about/about_screen.dart';
 import 'package:staily_app/ui/screens/accessories/accessories_screen.dart';
@@ -112,14 +111,11 @@ abstract class AppRoutes {
           return _fallback(settings);
         }
         final args = settings.arguments as Map<String, dynamic>;
-        if (args['trip'] is! Trip || args['items'] is! List<PackingItem>) {
+        if (args['trip'] is! Trip) {
           return _fallback(settings);
         }
         return _build(
-          PackingListScreen(
-            trip: args['trip'] as Trip,
-            items: args['items'] as List<PackingItem>,
-          ),
+          PackingListScreen(trip: args['trip'] as Trip),
           settings,
         );
       case AppRoutes.analytics:

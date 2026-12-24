@@ -43,6 +43,39 @@ class PackingProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The saved trip with this id, or null if it was deleted.
+  Trip? tripById(String id) {
+    for (final trip in _repository.getTrips()) {
+      if (trip.id == id) return trip;
+    }
+    return null;
+  }
+
+  /// Ticks or unticks an item. It is saved straight away.
+  Future<void> setItemChecked(String itemId, bool isChecked) async {
+    await _repository.setPackingItemChecked(itemId, isChecked);
+    notifyListeners();
+  }
+
+  Future<void> addItem({
+    required String tripId,
+    required String name,
+    required String category,
+  }) async {
+    final item = PackingItem(
+      id: 'item-${DateTime.now().microsecondsSinceEpoch}',
+      name: name,
+      category: category,
+    );
+    await _repository.addPackingItem(tripId, item);
+    notifyListeners();
+  }
+
+  Future<void> removeItem(String itemId) async {
+    await _repository.deletePackingItem(itemId);
+    notifyListeners();
+  }
+
   List<PackingItem> generatePackingList(Trip trip) {
     _currentTrip = trip;
     _items = List<PackingItem>.of(_repository.generatePackingList(trip));

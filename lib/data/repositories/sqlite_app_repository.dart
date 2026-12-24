@@ -132,6 +132,24 @@ class SqliteAppRepository implements AppRepository {
   }
 
   @override
+  Future<void> setPackingItemChecked(String itemId, bool isChecked) async {
+    await _tripStore.setItemChecked(itemId, isChecked);
+    await _reload();
+  }
+
+  @override
+  Future<void> addPackingItem(String tripId, PackingItem item) async {
+    await _tripStore.addItem(tripId, item);
+    await _reload();
+  }
+
+  @override
+  Future<void> deletePackingItem(String itemId) async {
+    await _tripStore.deleteItem(itemId);
+    await _reload();
+  }
+
+  @override
   List<PackingItem> generatePackingList(Trip trip) => buildPackingList(trip);
 
   @override
