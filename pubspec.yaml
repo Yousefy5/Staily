@@ -22,6 +22,8 @@ dependencies:
   connectivity_plus: ^7.0.0
   fl_chart: ^1.1.0
   share_plus: ^11.0.0
+  image: ^4.2.0
+  flutter_litert: ^0.1.0
 
 dev_dependencies:
   flutter_test:
@@ -49,6 +51,7 @@ flutter:
     - assets/images/clothes/girls/summer tops/
     - assets/images/clothes/girls/winter/
     - assets/logo/
+    - assets/models/
     - assets/icons/
     - assets/icons/ItemCard/
     - assets/icons/Tile/

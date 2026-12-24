@@ -44,6 +44,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Android Gradle build output (root /build/ is already ignored above; this
+# covers the android/ subproject's own build dir too)
+/android/build/
+
 # Widget Preview related
 .widget_preview/
 

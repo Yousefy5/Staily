@@ -17,7 +17,7 @@ class ClosetScreen extends StatefulWidget {
 }
 
 class _ClosetScreenState extends State<ClosetScreen> {
-  static const _types = ['all', 'top', 'bottom', 'shoes', 'accessory', 'outer'];
+  static const _types = ['all', 'top', 'bottom', 'shoes', 'accessory', 'outer', 'dress'];
   static const _seasons = ['all', 'summer', 'autumn', 'winter', 'spring'];
   final _search = TextEditingController();
   String _filter = 'all';
