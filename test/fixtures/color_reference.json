@@ -1,0 +1,90 @@
+[
+  {
+    "asset_path": "assets/images/clothes/boys/shirts/photo_5801111837817378683_x.jpg",
+    "color_name": "Navy",
+    "rgb": [
+      18,
+      24,
+      50
+    ],
+    "hex": "#121832",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/girls/dresses/photo_5801111837817378414_y.jpg",
+    "color_name": "Blue",
+    "rgb": [
+      166,
+      183,
+      200
+    ],
+    "hex": "#a6b7c8",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/boys/outfits/Young Man in Burgundy Quarter-Zip Outfit.png",
+    "color_name": "Black",
+    "rgb": [
+      15,
+      10,
+      14
+    ],
+    "hex": "#0f0a0e",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/girls/bottoms/Elegant_Black_Wide_Leg_Pants_Aesthetic_Modest_Trousers_for_Women.jpg",
+    "color_name": "Black",
+    "rgb": [
+      15,
+      18,
+      17
+    ],
+    "hex": "#0f1211",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/girls/bottoms/Vintage Bow Detail Wide Leg Jeans _ Trendy Denim Outfit.jpg",
+    "color_name": "Blue",
+    "rgb": [
+      103,
+      113,
+      124
+    ],
+    "hex": "#67717c",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/girls/summer tops/photo_5800838420199314783_y.jpg",
+    "color_name": "Pink",
+    "rgb": [
+      223,
+      193,
+      205
+    ],
+    "hex": "#dfc1cd",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/boys/winter tops/photo_5801111837817378617_y.jpg",
+    "color_name": "Brown",
+    "rgb": [
+      80,
+      57,
+      50
+    ],
+    "hex": "#503932",
+    "used_fallback": false
+  },
+  {
+    "asset_path": "assets/images/clothes/girls/outfits/photo_5801111837817378583_y.jpg",
+    "color_name": "Black",
+    "rgb": [
+      28,
+      30,
+      39
+    ],
+    "hex": "#1c1e27",
+    "used_fallback": false
+  }
+]
